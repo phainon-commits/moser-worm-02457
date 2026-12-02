@@ -2,7 +2,7 @@
 
 This repository contains the Lean 4.33.1 formal proof, finite certificate data, and draft manuscripts establishing an improved upper bound for **Moser's worm problem** (convex universal covers under full planar isometries, allowing translations, rotations, and reflections):
 
-$$\alpha \le \operatorname{area}(K) = \frac{2765719675474588725652899701444064650465681617309670337234142499118783831245040214043}{11256491523260756879785231855711970077440000000000000000000000000000000000000000000000} \approx 0.24569997407801723683\ldots < 0.245699974078018.$$
+$$\alpha \le \mathrm{area}(K) = \frac{2765719675474588725652899701444064650465681617309670337234142499118783831245040214043}{11256491523260756879785231855711970077440000000000000000000000000000000000000000000000} \approx 0.24569997407801723683\ldots < 0.245699974078018.$$
 
 This improves upon Ethan Keller's formally verified bound $0.24633\ldots$ ([arXiv:2609.21968](https://arxiv.org/abs/2609.21968)) while reusing the exact problem definitions (`MoserWorm.Common.Defs`) and upstream geometric framework without modification.
 
