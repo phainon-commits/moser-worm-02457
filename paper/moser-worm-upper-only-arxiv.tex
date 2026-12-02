@@ -1,0 +1,223 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conv}{\operatorname{conv}}
+
+\title[A Lean~4 Certified Rational Quadrilateral Cover for Moser's Worm Problem]{%
+A Lean~4 Certified Rational Quadrilateral Cover\\
+for Moser's Worm Problem}
+
+\author{Author Name}
+\address{Affiliation / Contact Placeholder}
+\email{author@example.org}
+
+\date{December 2, 2026}
+
+\subjclass[2020]{Primary 52A10, 52A38, 52A40; Secondary 68V20, 52B55}
+\keywords{Moser's worm problem, universal convex cover, rational quadrilateral, Lean~4, formal verification}
+
+\begin{document}
+
+\begin{abstract}
+In Moser's worm problem for convex universal covers under full planar isometries (allowing independent translations, rotations, and reflections), we exhibit an explicit compact convex quadrilateral $K \subset \R^2$ with rational vertices and exact Lebesgue area
+\[
+  \area(K) \approx 0.24569997407801723683\ldots < 0.245699974078018,
+\]
+and prove that $K$ accommodates every planar curve $\gamma \colon [0,1] \to \R^2$ of total variation at most~$1$. This improves the previous formally verified upper bound $0.24633\ldots$ of Keller~\cite{Keller2026}.
+
+Following Keller's geometric reduction, any putative uncovered curve yields a finite convex hull with realizing support contacts and a shortest visiting path, which is routed into a finite certificate tree of $22{,}518$ terminal leaves. Each leaf pairs an integer-verified force bound (controlling the contact functional from above via discrete summation by parts) with a nonnegative sparse combination of support and pose-escape inequalities (forcing a strict violation from below). The entire proof is formalized in Lean~4.33.1 across $104$ modules, passes clean cold compilation and independent kernel replay via \texttt{leanchecker}, and depends only on the $3$ standard Lean axioms together with $41$ \texttt{native\_decide} axioms for the finite certificate checks.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Theorem}
+
+Let $\R^2$ be the Euclidean plane equipped with the standard inner product $\langle \cdot, \cdot \rangle$, Euclidean norm $\|\cdot\|$, and two-dimensional Lebesgue measure $\area(\cdot)$. A planar isometry has the form $g(p) = Qp + a$ with $Q \in O(2)$ and $a \in \R^2$, where reflections ($\det Q = -1$) are allowed and each curve chooses its isometry independently.
+
+For $\gamma \colon [0,1] \to \R^2$, its total variation is
+\[
+  \Var(\gamma) := \sup \left\{ \sum_{k=0}^{m-1} \|\gamma(t_{k+1}) - \gamma(t_k)\| : 0 = t_0 \le t_1 \le \dots \le t_m = 1 \right\},
+\]
+which equals arc length for continuous rectifiable curves. A \emph{convex universal cover} is a convex set $K \subseteq \R^2$ that accommodates an isometric copy of every continuous unit-length curve. Let
+\[
+  \alpha := \inf \{ \area(K) : K \subseteq \R^2 \text{ is a convex universal cover} \}.
+\]
+By a classical compactness argument of Norwood, Poole, and Laidacker~\cite{NPL1992}, the infimum $\alpha$ is attained by a compact convex universal cover, though its exact value and optimal shape remain open.
+
+Recently, Ethan Keller~\cite{Keller2026,KellerRepo} proved the formally verified bounds $0.239 \le \alpha \le 0.24633\ldots$ under the same reflection-allowed model by constructing a rational quadrilateral cover and formalizing the geometric reduction and finite certificate tree in Lean~4. Building directly on Keller's shared geometric definitions and normal-form framework, we construct a strictly smaller rational quadrilateral and certify its universality in Lean~4.33.1.
+
+\begin{theorem}\label{thm:main}
+Let $K \subset \R^2$ be the rational quadrilateral defined in Section~\ref{sec:quad}. Then $K$ is compact and convex, its exact Lebesgue area is given by~\eqref{eq:area}, and for every map $\gamma \colon [0,1] \to \R^2$ satisfying $\Var(\gamma) \le 1$, there exists a planar isometry $g \in \operatorname{Isom}(\R^2)$ such that $g(\gamma([0,1])) \subseteq K$. In particular,
+\[
+  \alpha \le \area(K) < 0.245699974078018.
+\]
+\end{theorem}
+
+\section{The Rational Quadrilateral and Its Exact Area}\label{sec:quad}
+
+The quadrilateral $K = \conv\{p_0, p_1, p_2, p_3\}$ has exact rational vertices listed in counterclockwise order in Table~\ref{tab:vertices}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational vertices of $K$ in counterclockwise order.}
+\label{tab:vertices}
+\renewcommand{\arraystretch}{1.35}
+\footnotesize
+\begin{tabular}{@{}c p{0.40\textwidth} p{0.40\textwidth}@{}}
+\toprule
+Vertex & $x$-coordinate & $y$-coordinate \\
+\midrule
+$p_0$ & $0$ & $0$ \\
+$p_1$ & $\dfrac{66855679763174271951705798041381763827}{86784740108008200000000000000000000000}$ \newline ($\approx 0.7703621591$) & $0$ \\
+$p_2$ & $\dfrac{10551182204675529978456075269754535457}{23058747371693000000000000000000000000}$ \newline ($\approx 0.4575782906$) & $\dfrac{746483835303375125901705655718404085443}{2582579705629616000000000000000000000000}$ \newline ($\approx 0.2890458071$) \\
+$p_3$ & $-\dfrac{7696200217560561964938800909299798209356719}{78960563130206974661700000000000000000000000}$ \newline ($\approx -0.0974689125$) & $\dfrac{55347956305303699329142645000434129982684019}{105280750840275966215600000000000000000000000}$ \newline ($\approx 0.5257177201$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Equivalently, $K$ is the intersection of four closed half-planes whose outward unit normals are exact rational Pythagorean vectors ($394797^2 + 73196^2 = 401525^2$, $207^2 + 224^2 = 305^2$, and $1767^2 + 4144^2 = 4505^2$):
+\begin{align*}
+  -\frac{394797}{401525}\,x - \frac{73196}{401525}\,y &\le 0, \\
+  -y &\le 0, \\
+  \frac{207}{305}\,x + \frac{224}{305}\,y &\le \frac{1095994750215971671339439312153799407}{2096249761063000000000000000000000000}, \\
+  \frac{1767}{4505}\,x + \frac{4144}{4505}\,y &\le \frac{466792865118419343459741643257362681}{1048124880531500000000000000000000000}.
+\end{align*}
+
+The diagonal $p_0 p_2$ decomposes $K$ into $\conv\{p_0, p_1, p_2\}$ and $\conv\{p_0, p_2, p_3\}$, whose intersection lies on the line $p_0 p_2$ and has Lebesgue measure zero. Adding the two determinant areas gives
+\begin{equation}\label{eq:area}
+\begin{aligned}
+  \area(K) &= \frac{\det(p_1, p_2) + \det(p_2, p_3)}{2} \\
+  &= \frac{2765719675474588725652899701444064650465681617309670337234142499118783831245040214043}{11256491523260756879785231855711970077440000000000000000000000000000000000000000000000} \\
+  &\approx 0.245699974078017236832152108\ldots.
+\end{aligned}
+\end{equation}
+See Figure~\ref{fig:quad} for an equal-scale plot of~$K$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=5.4]
+  \draw[->,gray!70] (-0.18,0) -- (0.86,0) node[right] {\small $x$};
+  \draw[->,gray!70] (0,-0.06) -- (0,0.60) node[above] {\small $y$};
+  \fill[teal!14,draw=teal!65!black,thick]
+    (0,0) -- (0.770362,0) -- (0.457578,0.289046) -- (-0.097469,0.525718) -- cycle;
+  \draw[dashed,teal!50!black] (0,0) -- (0.457578,0.289046);
+  \foreach \pt/\lbl/\pos in {
+    {(0,0)}/{$p_0$}/{below left},
+    {(0.770362,0)}/{$p_1$}/{below right},
+    {(0.457578,0.289046)}/{$p_2$}/{above right},
+    {(-0.097469,0.525718)}/{$p_3$}/{above left}
+  } {
+    \fill[teal!70!black] \pt circle (0.012);
+    \node[\pos] at \pt {\small \lbl};
+  }
+\end{tikzpicture}
+\caption{The rational quadrilateral $K$ drawn to equal scale on both axes.}
+\label{fig:quad}
+\end{figure}
+
+\section{Overview of the Proof}
+
+The proof proceeds in four stages, all formally connected inside Lean~4.33.1.
+
+\subsection{Compactness reduction to a finite uncovered path}
+Fix an anchor $t_0 \in [0,1]$. Isometries sending $\gamma(t_0)$ into $K$ are parameterized by the compact space $O(2) \times K$ via $g(p) = Q(p - \gamma(t_0)) + b$. Each pointwise containment condition $g(\gamma(t)) \in K$ is closed in $O(2) \times K$. By the finite intersection property, if $\gamma([0,1])$ cannot be placed into $K$, then some finite subset $\{\gamma(t_1), \dots, \gamma(t_r)\}$ cannot be placed into~$K$. Sorting $t_1 \le \dots \le t_r$ yields an open polygonal path of length at most $\Var(\gamma) \le 1$ whose vertices cannot be placed into~$K$ (\texttt{exists\_uncovered\_path\_of\_variation}).
+
+\subsection{Convex hull, shortest visiting path, and support contacts}
+Let $P$ be the convex hull of the uncovered finite path. Because $K$ is convex, $P$ cannot be placed into~$K$. Removing non-extreme points and duplicate visits does not increase path length, so there exists a shortest open visiting path $x_0, \dots, x_m$ of length at most~$1$ visiting all extreme points of~$P$. Since $\|p_1 - p_3\| \approx 1.01465 > 1$, every collinear set of diameter $\le 1$ fits inside $K$; hence $P$ has nonempty interior.
+
+Applying Keller's normal-form and boundary-order theorems~\cite{Keller2026}, we normalize $P$ so that its bottom edge endpoints and top contact are fixed, and for each nonzero normal $u$ in the certificate tables we select an extreme point $z(u) \in P$ attaining $h_P(u) = \max_{z \in P} \langle u, z \rangle$ together with its visit index along $x_0, \dots, x_m$.
+
+\subsection{Decision-tree routing via pose escapes and visit order}
+Writing $K = \{z \in \R^2 : \langle n_j, z \rangle \le b_j,\; j = 1,\dots,4\}$, an oriented copy $QP$ translates into $K$ if and only if there exists $a \in \R^2$ satisfying
+\begin{equation}\label{eq:translate}
+  \langle n_j, a \rangle \le b_j - h_P(Q^{\mathsf T} n_j), \qquad j = 1,\dots,4.
+\end{equation}
+Because $P$ is uncovered,~\eqref{eq:translate} is infeasible for every orientation $Q$ queried by the tree, yielding a strict Farkas escape inequality. Internal nodes branch either on certified strict pose escapes or on weak-order comparisons between visit indices. Using $506$ geometric normal tables ($503$ with nontrivial permutations), every uncovered $P$ is routed to one of $22{,}518$ terminal leaves.
+
+\subsection{Terminal contradiction}
+At the reached leaf, each label $i$ carries an integer force vector $F_i$, a realizing contact $z_i = x_{j(i)}$, and a positive bound $R > 0$. Setting $D := \sum_i \langle F_i, z_i \rangle$ and $S_k := \sum_{j(i) \le k} F_i$, the certificate checks $\sum_i F_i = 0$ and verifies via exact integer arithmetic that every cut set permitted by the leaf's weak-order constraints satisfies $\|S_k\|^2 \le R^2$. Discrete summation by parts and Cauchy--Schwarz give
+\[
+  D = \sum_{k=0}^{m-1} \langle S_k, x_k - x_{k+1} \rangle
+    \le R \sum_{k=0}^{m-1} \|x_{k+1} - x_k\| \le R.
+\]
+On the other hand, the same force vectors $F_i$ are written as a nonnegative weighted sum of sparse rows from a bank of $8{,}715$ distinct rows ($5{,}946{,}669$ weighted references across all leaves), combining support inequalities $\langle u, z(u) - z(v) \rangle \ge 0$ (and nonnegative decompositions of off-table directions) with at least one positively weighted strict escape row from~\eqref{eq:translate}. Summing the weighted rows yields $D > R$, a contradiction. This proves Theorem~\ref{thm:main}.
+
+\section{Formalization in Lean~4 and Reproducibility}
+
+The proof is formalized in Lean~4.33.1 against Mathlib commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474} and packaged in the self-contained archive \texttt{worm-upper-lean4.zip} (SHA-256:
+\begin{center}
+\texttt{8a538855d9a303fcfbbb4488b862c97b5ca41158a14e345593f05894b49e61e5}\text{).}
+\end{center}
+The main theorems in \texttt{WormUpperBound.lean} (\texttt{candidate\_covers}, \texttt{worm\_upper\_bound}, \texttt{moser\_optimalArea\_le}, and \texttt{moser\_optimalArea\_lt}) use Keller's exact definitions in \texttt{MoserWorm.Common.Defs} without modification.
+
+\begin{table}[ht]
+\centering
+\caption{Verification metrics for the Lean~4.33.1 proof archive.}
+\label{tab:metrics}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Metric & Value \\
+\midrule
+Lean modules (clean cold build, all exit code $0$) & $104$ \\
+Terminal certificate blocks (\texttt{CheckedBlock00}--\texttt{29}) & $30$ \\
+Certified terminal leaves & $22{,}518$ \\
+Distinct sparse rows / weighted row references & $8{,}715$ / $5{,}946{,}669$ \\
+Geometric normal tables (nontrivial permutations) & $506$ ($503$) \\
+Transitive axioms: standard / \texttt{native\_decide} & $3$ / $41$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To reproduce from scratch, extract \texttt{worm-upper-lean4.zip} and run
+\begin{verbatim}
+python -B replay.py --lean <lean.exe> --mathlib <mathlib-dir> --jobs 2
+\end{verbatim}
+followed by an independent kernel replay in the build directory:
+\begin{verbatim}
+leanchecker --verbose WormUpperBound
+\end{verbatim}
+All $104$ modules compile cleanly from scratch, \texttt{leanchecker} exits with code~$0$ in approximately $35$ seconds, and programmatic axiom auditing via \texttt{UpperAudit.lean} (\texttt{Lean.Util.CollectAxioms.collectAxioms}) confirms zero \texttt{sorry}, zero custom axioms, the $3$ standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and $41$ \texttt{native\_decide} axioms ($30$ for \texttt{CheckedBlock00}--\texttt{29} and $11$ for table, routing, normal, and recipe-bank checks).
+
+\begin{thebibliography}{9}
+
+\bibitem{Keller2026}
+E.~Keller,
+\emph{Improved bounds for universal convex covers of unit arcs},
+arXiv:2609.21968, 2026.
+
+\bibitem{KellerRepo}
+E.~Keller,
+\emph{moser-worm-improved-bounds: Lean~4 source code and certificates},
+\url{https://github.com/ethan-keller/moser-worm-improved-bounds}, 2026.
+
+\bibitem{NPL1992}
+R.~Norwood, G.~Poole, and M.~Laidacker,
+\emph{The worm problem of Leo Moser},
+Discrete \& Computational Geometry \textbf{7} (1992), 153--162.
+
+\end{thebibliography}
+
+\end{document}

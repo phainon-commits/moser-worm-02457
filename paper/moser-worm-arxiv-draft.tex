@@ -1,0 +1,322 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+\usepackage[margin=1.1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\conv}{\operatorname{conv}}
+
+\title[A Rational Quadrilateral Cover for Moser's Worm Problem]{%
+A Rational Quadrilateral Cover for Moser's Worm Problem:\\
+A Lean~4 Certified Upper Bound and the Five-Worm Separation Problem}
+
+\author{Author Name}
+\address{Affiliation / Contact Placeholder}
+\email{author@example.org}
+
+\date{December 2, 2026}
+
+\subjclass[2020]{Primary 52A10, 52A38, 52A40; Secondary 68V20, 52B55}
+\keywords{Moser's worm problem, universal convex cover, rational quadrilateral, formal verification, Lean~4, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+We consider Moser's worm problem for convex universal covers under full planar isometries (allowing independent translations, rotations, and reflections). We construct an explicit compact convex quadrilateral $K$ with rational vertices and exact Lebesgue area
+\[
+  \area(K) \approx 0.24569997407801723683\ldots < 0.245699974078018,
+\]
+and prove that $K$ accommodates every planar curve $\gamma \colon [0,1] \to \R^2$ of total variation at most~$1$. This improves the previous formally verified upper bound $0.24633\ldots$ due to Keller~\cite{Keller2026}.
+
+The proof reduces any putative uncovered curve to a finite convex hull with realizing support contacts and a shortest visiting path, and routes the resulting geometric configuration into a finite certificate tree of $22{,}518$ terminal leaves. At each terminal leaf, an integer-checked force bound implies an upper bound on a weighted contact functional via discrete summation by parts, whereas a nonnegative sparse combination of support and pose-escape inequalities forces a strict violation. The complete upper-bound proof is formalized in Lean~4.33.1 across $104$ modules, replayed by \texttt{leanchecker}, and audited for all transitive axioms ($3$ standard axioms together with $41$ \texttt{native\_decide} axioms for the finite certificate checks).
+
+In the second part, we record an improved common global lower bound
+\[
+  \frac{4307334586747573}{18014398509481984} \approx 0.23910510164857196\ldots \le \mu_4 \le \mu_5 \le \alpha
+\]
+for four specified unit curves and an augmented five-curve family containing an explicit $11$-segment rational polyline $W$, establish a necessary and sufficient criterion for strict separation $\mu_5 > \mu_4$, and document the remaining unexcluded region. Global strict separation remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $\R^2$ denote the Euclidean plane equipped with the standard inner product $\langle \cdot, \cdot \rangle$, Euclidean norm $\|\cdot\|$, and two-dimensional Lebesgue measure $\area(\cdot)$. A planar isometry has the form $g(p) = Qp + a$ with $Q \in O(2)$ and $a \in \R^2$; reflections ($\det Q = -1$) are permitted, and each curve may independently choose its own isometry~$g$.
+
+For a map $\gamma \colon [0,1] \to \R^2$, its total variation is
+\[
+  \Var(\gamma) := \sup \left\{ \sum_{k=0}^{m-1} \|\gamma(t_{k+1}) - \gamma(t_k)\| : 0 = t_0 \le t_1 \le \dots \le t_m = 1 \right\}.
+\]
+For continuous rectifiable curves, $\Var(\gamma)$ coincides with arc length; our covering theorem holds more generally for all (not necessarily continuous) maps with $\Var(\gamma) \le 1$. A \emph{convex universal cover} is a convex set $K \subseteq \R^2$ such that for every continuous unit-length curve $\gamma$, there exists $g \in \operatorname{Isom}(\R^2)$ with $g(\gamma([0,1])) \subseteq K$. Let
+\[
+  \alpha := \inf \{ \area(K) : K \subseteq \R^2 \text{ is a convex universal cover} \}.
+\]
+
+\begin{theorem}[Main Upper Bound]\label{thm:upper}
+Let $K \subset \R^2$ be the rational quadrilateral defined in Section~\ref{sec:quad}. Then $K$ is compact and convex, its Lebesgue area equals the exact rational number in~\eqref{eq:area}, and for every map $\gamma \colon [0,1] \to \R^2$ with $\Var(\gamma) \le 1$, there exists a planar isometry $g$ such that $g(\gamma([0,1])) \subseteq K$. Consequently,
+\[
+  \alpha \le \area(K) < 0.245699974078018.
+\]
+\end{theorem}
+
+Recent work by Ethan Keller~\cite{Keller2026,KellerRepo} established the formally verified bounds $0.239 \le \alpha \le 0.24633\ldots$ under the same reflection-allowed model and introduced a Lean~4 framework connecting real support contacts to finite certificate trees. Our contribution in Theorem~\ref{thm:upper} consists of a smaller rational quadrilateral $K$ with exact area proof, a complete matching certificate tree of $22{,}518$ leaves and $8{,}715$ distinct sparse rows, and the full bridging layer into Lean~4.33.1.
+
+\begin{remark}[Existence of an optimal convex cover]
+It is classical~\cite{NPL1992} that the infimum $\alpha$ is attained by a compact convex universal cover. For completeness, we note a self-contained argument using the width--chord estimate of Section~\ref{sec:compact-criterion}: taking a sequence of compact convex universal covers whose areas approach $\alpha$, we may place a fixed equilateral triangle of side length $1/2$ (the hull of two unit-length edges) inside each cover; this gives a uniform positive lower bound $\sqrt{3}/4$ on the directional width and hence a uniform upper bound on the diameter. Blaschke's selection theorem yields a Hausdorff-convergent subsequence whose limit is compact, convex, has area~$\alpha$, and accommodates every unit curve by compactness of $O(2) \times K$. (Non-closed convex covers may be replaced by their closures without changing area or universality.) The exact value of $\alpha$ and the shape of an optimal cover remain unknown.
+\end{remark}
+
+\section{Exact Description of the Quadrilateral}\label{sec:quad}
+
+The quadrilateral $K = \conv\{p_0, p_1, p_2, p_3\}$ is defined in counterclockwise order by the four exact rational vertices listed in Table~\ref{tab:vertices}.
+
+\begin{table}[ht]
+\centering
+\caption{Exact rational vertices of $K$ in counterclockwise order (each coordinate is written as numerator / denominator, followed by a decimal approximation).}
+\label{tab:vertices}
+\renewcommand{\arraystretch}{1.35}
+\footnotesize
+\begin{tabular}{@{}c p{0.40\textwidth} p{0.40\textwidth}@{}}
+\toprule
+Vertex & $x$-coordinate & $y$-coordinate \\
+\midrule
+$p_0$ & $0$ & $0$ \\
+$p_1$ & $\dfrac{66855679763174271951705798041381763827}{86784740108008200000000000000000000000}$ \newline ($\approx 0.7703621591$) & $0$ \\
+$p_2$ & $\dfrac{10551182204675529978456075269754535457}{23058747371693000000000000000000000000}$ \newline ($\approx 0.4575782906$) & $\dfrac{746483835303375125901705655718404085443}{2582579705629616000000000000000000000000}$ \newline ($\approx 0.2890458071$) \\
+$p_3$ & $-\dfrac{7696200217560561964938800909299798209356719}{78960563130206974661700000000000000000000000}$ \newline ($\approx -0.0974689125$) & $\dfrac{55347956305303699329142645000434129982684019}{105280750840275966215600000000000000000000000}$ \newline ($\approx 0.5257177201$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Equivalently, $K$ is the intersection of four closed half-planes with exact rational unit outward normals (arising from the Pythagorean triples $394797^2 + 73196^2 = 401525^2$, $207^2 + 224^2 = 305^2$, and $1767^2 + 4144^2 = 4505^2$):
+\begin{align*}
+  -\frac{394797}{401525}\,x - \frac{73196}{401525}\,y &\le 0, \\
+  -y &\le 0, \\
+  \frac{207}{305}\,x + \frac{224}{305}\,y &\le \frac{1095994750215971671339439312153799407}{2096249761063000000000000000000000000}, \\
+  \frac{1767}{4505}\,x + \frac{4144}{4505}\,y &\le \frac{466792865118419343459741643257362681}{1048124880531500000000000000000000000}.
+\end{align*}
+
+The diagonal $p_0 p_2$ partitions $K$ into the two closed triangles $\conv\{p_0, p_1, p_2\}$ and $\conv\{p_0, p_2, p_3\}$. Because $p_1$ and $p_3$ lie strictly on opposite sides of the line through $p_0$ and $p_2$, the intersection of the two triangles lies on that line and therefore has Lebesgue measure zero. By the determinant formula for triangle areas,
+\begin{equation}\label{eq:area}
+\begin{aligned}
+  \area(K) &= \frac{\det(p_1, p_2) + \det(p_2, p_3)}{2} \\
+  &= \frac{2765719675474588725652899701444064650465681617309670337234142499118783831245040214043}{11256491523260756879785231855711970077440000000000000000000000000000000000000000000000} \\
+  &\approx 0.245699974078017236832152108\ldots.
+\end{aligned}
+\end{equation}
+Figure~\ref{fig:quad} displays $K$ to scale.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=5.4]
+  \draw[->,gray!70] (-0.18,0) -- (0.86,0) node[right] {\small $x$};
+  \draw[->,gray!70] (0,-0.06) -- (0,0.60) node[above] {\small $y$};
+  \fill[teal!14,draw=teal!65!black,thick]
+    (0,0) -- (0.770362,0) -- (0.457578,0.289046) -- (-0.097469,0.525718) -- cycle;
+  \draw[dashed,teal!50!black] (0,0) -- (0.457578,0.289046);
+  \foreach \pt/\lbl/\pos in {
+    {(0,0)}/{$p_0$}/{below left},
+    {(0.770362,0)}/{$p_1$}/{below right},
+    {(0.457578,0.289046)}/{$p_2$}/{above right},
+    {(-0.097469,0.525718)}/{$p_3$}/{above left}
+  } {
+    \fill[teal!70!black] \pt circle (0.012);
+    \node[\pos] at \pt {\small \lbl};
+  }
+\end{tikzpicture}
+\caption{The rational quadrilateral $K$ drawn to equal scale on both axes, with the diagonal $p_0 p_2$ decomposing $K$ into two triangles.}
+\label{fig:quad}
+\end{figure}
+
+\section{Reduction from Curves to Real Support Contacts}
+
+\subsection{Compactness and finite counterexamples}
+Fix an anchor parameter $t_0 \in [0,1]$. Any planar isometry mapping $\gamma(t_0)$ into the compact set $K$ is parameterized by $(Q,b) \in O(2) \times K$ via $g(p) = Q(p - \gamma(t_0)) + b$. The parameter space $O(2) \times K$ is compact, and for each $t \in [0,1]$, the condition $g(\gamma(t)) \in K$ defines a closed subset of $O(2) \times K$. If every finite subset of $\gamma([0,1])$ can be placed inside $K$, adjoining $\gamma(t_0)$ to each finite subset yields the finite intersection property, so all conditions can be satisfied simultaneously and $\gamma([0,1])$ fits inside $K$.
+
+Hence any uncovered curve $\gamma$ admits a finite uncovered subset $\{\gamma(t_1), \dots, \gamma(t_r)\}$. Ordering the parameters $t_1 \le \dots \le t_r$ and connecting consecutive image points gives an open polygonal path whose length is at most $\Var(\gamma) \le 1$. This reduction allows coincident vertices, repeated parameter values, and self-intersections. In the Lean formalization, this step is proved as
+\begin{center}
+\texttt{MoserWorm.UpperBound.CandidateContact.exists\_uncovered\_path\_of\_variation}.
+\end{center}
+
+\subsection{Shortest visiting path, support contacts, and visit order}
+Let $P$ be the convex hull of the vertices of the uncovered finite polygonal path. Since $K$ is convex, placing the vertices into $K$ is equivalent to placing~$P$. Deleting non-extreme points and repeated visits from the path cannot increase its length by the triangle inequality; taking a minimum over all permutations of the extreme points produces a shortest open visiting path $x_0, x_1, \dots, x_m$ of length at most~$1$ visiting every extreme point of~$P$. If $P$ were collinear, its diameter would be at most the path length $\le 1$, so it would fit inside a unit segment contained in~$K$ (note that $\|p_1 - p_3\| \approx 1.01465 > 1$). Thus $P$ has nonempty interior.
+
+Following Keller's normal-form and boundary-order theorems~\cite{Keller2026,KellerRepo}, we apply a rigid motion to $P$ so that its bottom edge endpoints and a top contact are in canonical position. For every nonzero normal $u$ occurring in the certificate tables, let
+\[
+  h_P(u) := \max_{z \in P} \langle u, z \rangle,
+\]
+choose an extreme point $z(u) \in P$ attaining $h_P(u)$, and record its visit index along the fixed shortest path. Parallel supporting edges or multiple labels landing on the same extreme point are handled by a consistent selection with weak inequalities on visit indices. This preserves a single real convex hull $P$ and a single visiting path across both global and local normal tables (formalized in \texttt{CheckedWorm.path\_to\_certificate} and \texttt{CheckedWorm.variation\_to\_certificate}).
+
+\section{Finite Routing and Terminal Contradictions}
+
+\subsection{Pose escape and contact-order branching}
+Write $K = \{z \in \R^2 : \langle n_j, z \rangle \le b_j,\; j = 1, \dots, 4\}$. For a fixed orthogonal orientation $Q \in O(2)$, the rotated hull $QP$ can be translated into $K$ if and only if there exists $a \in \R^2$ satisfying
+\begin{equation}\label{eq:translate}
+  \langle n_j, a \rangle \le b_j - h_P(Q^{\mathsf T} n_j), \qquad j = 1, \dots, 4.
+\end{equation}
+Because $P$ is uncovered,~\eqref{eq:translate} is infeasible for every orientation $Q$ queried by the decision tree. By Farkas's lemma (theorem of the alternative), there exist nonnegative multipliers yielding zero net normal and a strictly negative right-hand side; the routing tree branches on these certified strict escape inequalities. The second class of internal nodes compares two actual visit indices, assigning equality according to the weak-order convention of the tree.
+
+Across the full tree, $506$ geometric normal tables are used (with $503$ nontrivial table permutations), and every real counterexample is routed to one of $22{,}518$ terminal leaves. Two split counts record the visit relations of left and right side contacts and project accurately onto the local ordered normal sublist at the terminal leaf.
+
+\subsection{Upper bound from the visiting path}
+At a fixed terminal leaf, each label $i$ carries an integer force vector $F_i$, a realizing contact $z_i = x_{j(i)}$ along the shortest path $x_0, \dots, x_m$, and a positive force bound $R > 0$. Define the weighted contact functional and prefix force sums
+\[
+  D := \sum_i \langle F_i, z_i \rangle, \qquad S_k := \sum_{j(i) \le k} F_i.
+\]
+The leaf certificate verifies $\sum_i F_i = 0$ and checks via exact integer arithmetic that for every cut $k$, the visited label set belongs to one of four certified set families (or their complements, $\emptyset$, or the full set) restricted by the leaf's weak-order constraints, and satisfies $\|S_k\|^2 \le R^2$. Applying discrete summation by parts and Cauchy--Schwarz gives
+\begin{equation}\label{eq:path-ub}
+  D = \sum_{k=0}^{m-1} \langle S_k, x_k - x_{k+1} \rangle
+    \le R \sum_{k=0}^{m-1} \|x_{k+1} - x_k\| \le R.
+\end{equation}
+Multiple labels landing on the same contact are grouped at the same cut without affecting~\eqref{eq:path-ub}.
+
+\subsection{Strict lower bound from sparse row combinations}
+Simultaneously, the same force vectors $F_i$ are expressed as a nonnegative weighted sum of sparse rows drawn from a bank of $8{,}715$ distinct rows ($5{,}946{,}669$ weighted row uses across all leaves). Support rows encode maximality of realizing contacts, $\langle u, z(u) - z(v) \rangle \ge 0$; off-table directions are decomposed as nonnegative linear combinations of registered directions, using sublinearity of $h_P$. Escape rows arise from the strict infeasibility inequalities of~\eqref{eq:translate}. The certificate checks every integer coefficient, scaling factor, right-hand side, and vector identity, and verifies that at least one strict escape row carries positive weight. Summing the weighted rows yields $D > R$, contradicting~\eqref{eq:path-ub}.
+
+Consequently no finite uncovered path exists, and Theorem~\ref{thm:upper} follows (\texttt{CheckedWorm.selected\_impossible}, \texttt{CheckedWorm.covers\_variation\_of\_cases}, and \texttt{CheckedWorm.moser\_optimalArea\_lt}).
+
+\section{Formal Verification Scope and Trust Base}
+
+The complete proof of Theorem~\ref{thm:upper} is formalized in Lean~4.33.1 with Mathlib (pinned commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474}). Table~\ref{tab:metrics} summarizes the proof artifact.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the Lean~4.33.1 upper-bound proof artifact.}
+\label{tab:metrics}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Metric & Value \\
+\midrule
+Lean proof modules (clean cold build, all exit code $0$) & $104$ \\
+Terminal certificate blocks (\texttt{CheckedBlock00}--\texttt{29}) & $30$ \\
+Certified terminal leaves & $22{,}518$ \\
+Distinct sparse rows in recipe bank & $8{,}715$ \\
+Total weighted row references & $5{,}946{,}669$ \\
+Geometric normal tables (nontrivial permutations) & $506$ ($503$) \\
+Transitive axioms: standard / \texttt{native\_decide} & $3$ / $41$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We reuse Keller's shared geometric definitions (\texttt{MoserWorm.Common.Defs}, \texttt{Area}, \texttt{NormalForm}, \texttt{PathOrder}) unchanged, and supply the new quadrilateral geometry, Lebesgue area computation, real-to-leaf bridging modules, sparse recipe bank, and $30$ partitioned numeric certificate blocks.
+
+The final file \texttt{WormUpperBound.lean} prints axioms for the main theorems (\texttt{finite\_path\_covers}, \texttt{candidate\_covers}, \texttt{worm\_upper\_bound}, \texttt{moser\_optimalArea\_le}, and \texttt{moser\_optimalArea\_lt}) via \texttt{\#print axioms}, and \texttt{UpperAudit.lean} programmatically audits all transitive dependencies using \texttt{Lean.Util.CollectAxioms.collectAxioms}. Both report zero \texttt{sorry}, zero custom axioms, the three standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and exactly $41$ \texttt{native\_decide} axioms ($30$ for the terminal leaf blocks and $11$ for table, routing, normal, and recipe-bank checks). Thus the proof relies on Lean's native evaluation trust base for finite exact integer arithmetic. Independent kernel replay via \texttt{leanchecker --verbose WormUpperBound} succeeds with exit code~$0$.
+
+\section{A Fifth Polyline and the Global Strict-Separation Problem}
+
+\subsection{Five unit polylines and extremal areas}
+Consider the four unit-length polylines $L, T, U, C$ from~\cite{Keller2026}:
+\begin{itemize}[leftmargin=2em]
+  \item $L$: the horizontal unit segment from $(-1/2,0)$ to $(1/2,0)$;
+  \item $T$: two consecutive sides of an equilateral triangle of side length $1/2$;
+  \item $U$: three consecutive segments of length $1/3$, starting rightward with two equal turns of $82.5^\circ$;
+  \item $C$: the centrally symmetric $3$-segment polyline connecting $(0,0)$, $(7/128, z)$, $(105/128, -z)$, and $(7/8,0)$, where $z = \sqrt{8745}/1024$ (segment lengths $109/1024$, $806/1024$, $109/1024$).
+\end{itemize}
+We augment this family with an explicit $11$-segment rational unit polyline $W$ (\texttt{exchange-4-2-11-link}), whose $12$ rational vertices and positive segment lengths summing to~$1$ are supplied in the accompanying data file \texttt{fifth-worm.csv}.
+
+For a four-worm placement $x$ of $(L,T,U,C)$ and an independent placement $w$ of $W$, let $A_4(x)$ and $A_5(x,w)$ denote the areas of their joint convex hulls, and define
+\[
+  \mu_4 := \inf_x A_4(x), \qquad \mu_5 := \inf_{x,w} A_5(x,w),
+\]
+so that $\mu_4 \le \mu_5 \le \alpha$.
+
+\subsection{Compact domain and separation criterion}\label{sec:compact-criterion}
+By global isometry normalization, we fix $L$, absorb reflections of $C$ via reflection across the $x$-axis, use the symmetries of $T$, $U$, and $C$ to restrict their orientations to Keller's angular domain~\cite[\S3.2]{Keller2026}, and retain both chiralities, all rotations, and translations for $W$.
+
+Any convex set of area $A$ containing $T$ has directional width at least $\sqrt{3}/4$ in every direction. Given a chord of length $\ell$, taking farthest points on both sides of its supporting line yields two interior-disjoint triangles of combined area at least $\ell\sqrt{3}/8$, so every chord has length at most $8A/\sqrt{3}$. Likewise, the triangle formed by $L$ and any point $p$ gives $|p_y| \le 2A$. Since each of $T, U, C$ (centered at its vertex mean) contains a closed disk of radius $1/100$, the translated mean $c = (c_x, c_y)$ of each template satisfies
+\[
+  |c_x| \le \frac{8A}{\sqrt{3}} - \frac{1}{2} - \frac{1}{100}, \qquad |c_y| \le 2A - \frac{1}{100}.
+\]
+For $A \le 0.241$ (using $433/250 < \sqrt{3}$), these bounds lie inside $[-0.603894, 0.603894] \times [-0.478, 0.478]$, while the mean of $W$ lies in $[-2,2]^2$. Compactness of the domain and continuity of area ensure that both $\mu_4$ and $\mu_5$ are attained. Moreover, because every four-worm hull contains the nondegenerate triangle $T$, any point of $W$ strictly outside a four-worm hull $H$ contributes positive area outside a supporting line of $H$. This yields:
+
+\begin{theorem}[Strict-Separation Criterion]\label{thm:sep}
+We have $\mu_5 = \mu_4$ if and only if at least one global minimizer $H$ of $A_4$ accommodates an independent isometric copy of $W$. Equivalently, $\mu_5 > \mu_4$ if and only if every global minimizer of $A_4$ excludes $W$.
+\end{theorem}
+
+\subsection{Improved common lower bound and remaining region}
+Incremental exact verification on the four-worm family strengthens the common global lower bound to
+\begin{equation}\label{eq:lower}
+  \frac{4307334586747573}{18014398509481984} = 0.23910510164857196047\ldots \le \mu_4 \le \mu_5 \le \alpha.
+\end{equation}
+On the upper side, certified explicit placements yield $\mu_4 \le U_4 \approx 0.23943902963565489$ and $\mu_5 \le 0.24033658744904242$. To establish $\mu_5 > \mu_4$, it suffices to prove $A_5(x,w) > U_4$ for all $(x,w)$ with $A_4(x) \le U_4$.
+
+Starting from the $526{,}164$ original leaves across $1{,}024$ shards at threshold $U_4$:
+\begin{itemize}[leftmargin=2em]
+  \item full replay excludes $490{,}983$ original leaves;
+  \item $2$ previously excluded original leaves are inherited;
+  \item closed-interval refinement excludes $6{,}413$ original leaves;
+  \item hybrid five-worm core/angular screening on $512$ sampled leaves excludes $466$ original leaves.
+\end{itemize}
+This leaves $28{,}300$ unexcluded original leaves across $291$ shards ($490{,}983 + 2 + 6{,}413 + 466 + 28{,}300 = 526{,}164$). Local exclusion proves strict separation on the verified subdomains, while global strict separation $\mu_5 > \mu_4$ remains open pending elimination of the remaining $28{,}300$ leaves.
+
+\begin{remark}[Comparison of models]
+Keller's global lower bound for $(L,T,U,C)$ is $0.239$~\cite{Keller2026}. Tomar's lower bound $0.2414$~\cite{Tomar2026} applies to the orientation-preserving model (rotations and translations only), where oppositely oriented chiral polylines are distinct; under our reflection-allowed model they belong to the same congruence class. Proof.Fail~\cite{ProofFail2026} reports numerical optimizations near $0.2398$ useful for candidate discovery.
+\end{remark}
+
+\section{Reproducibility}
+
+The standalone upper-bound verification archive \texttt{worm-upper-lean4.zip} (SHA-256:
+\begin{center}
+\texttt{8a538855d9a303fcfbbb4488b862c97b5ca41158a14e345593f05894b49e61e5}
+\end{center}
+) bundles all $104$ Lean modules, certificate inputs, dependency graph, checksums, and upstream licenses. Given Lean~4.33.1 and a built Mathlib checkout at commit \texttt{0df444a360eaa60ab8c11dca51a86af692955474}, extracting the archive and running
+\begin{verbatim}
+python -B replay.py --lean <lean.exe> --mathlib <mathlib-dir> --jobs 2
+\end{verbatim}
+rebuilds all $104$ modules from scratch (typically completing in a few tens of minutes on two workers) and verifies the $41 + 3$ transitive axiom audit via \texttt{UpperAudit.lean}. An independent kernel check of the compiled environment may then be run from the build directory via
+\begin{verbatim}
+leanchecker --verbose WormUpperBound
+\end{verbatim}
+which completes in approximately $35$ seconds with exit code~$0$.
+
+The fifth-worm interval and rational lower-bound certificates use a separate Python/native replay pipeline documented in the accompanying fifth-worm evidence directory (\texttt{README.md}, \texttt{equality-and-domain.md}, and \texttt{fifth-global-acceptance.json}), together with the incremental promotion certificate \texttt{minimum-cells-promotion-deep-replay.json.gz} establishing~\eqref{eq:lower}.
+
+\begin{thebibliography}{9}
+
+\bibitem{Keller2026}
+E.~Keller,
+\emph{Improved bounds for universal convex covers of unit arcs},
+arXiv:2609.21968, 2026.
+
+\bibitem{KellerRepo}
+E.~Keller,
+\emph{moser-worm-improved-bounds: Lean~4 source code and certificates},
+\url{https://github.com/ethan-keller/moser-worm-improved-bounds}, 2026.
+
+\bibitem{Tomar2026}
+T.~S.~Tomar,
+\emph{A lower bound for Moser's worm problem with rotations and translations},
+Hexagon 2611.00475v2, \url{https://hexagonmath.org/2611.00475v2}, 2026.
+
+\bibitem{ProofFail2026}
+Proof.Fail,
+\emph{Moser's Worm},
+research project page, \url{https://www.proof.fail/p/12}, 2026.
+
+\bibitem{NPL1992}
+R.~Norwood, G.~Poole, and M.~Laidacker,
+\emph{The worm problem of Leo Moser},
+Discrete \& Computational Geometry \textbf{7} (1992), 153--162.
+
+\end{thebibliography}
+
+\end{document}

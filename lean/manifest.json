@@ -1,0 +1,860 @@
+{
+  "lean": "4.33.1",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "theorem": "CheckedWorm.worm_upper_bound",
+  "modules": {
+    "UpperAudit": {
+      "file": "UpperAudit.lean",
+      "deps": [
+        "WormUpperBound"
+      ]
+    },
+    "WormUpperBound": {
+      "file": "WormUpperBound.lean",
+      "deps": [
+        "GeometricConclusion",
+        "CompleteNumerics"
+      ]
+    },
+    "GeometricConclusion": {
+      "file": "GeometricConclusion.lean",
+      "deps": [
+        "JoinedContact",
+        "CandidateWorldClassification",
+        "ActualEscapes",
+        "MeasuredCandidate"
+      ]
+    },
+    "JoinedContact": {
+      "file": "JoinedContact.lean",
+      "deps": [
+        "LocalTableBridge",
+        "DetailedLeaf",
+        "WitnessRoute"
+      ]
+    },
+    "LocalTableBridge": {
+      "file": "LocalTableBridge.lean",
+      "deps": [
+        "CandidateLocalWorld",
+        "CandidateGlobalNormalsFast",
+        "RouteClosed"
+      ]
+    },
+    "CandidateLocalWorld": {
+      "file": "CandidateLocalWorld.lean",
+      "deps": [
+        "CandidateWorld"
+      ]
+    },
+    "CandidateWorld": {
+      "file": "CandidateWorld.lean",
+      "deps": [
+        "CandidateShape",
+        "MoserWorm.UpperBound.ContactOrder"
+      ]
+    },
+    "CandidateShape": {
+      "file": "CandidateShape.lean",
+      "deps": [
+        "CandidateContact",
+        "MoserWorm.UpperBound.Shape"
+      ]
+    },
+    "CandidateContact": {
+      "file": "CandidateContact.lean",
+      "deps": [
+        "MoserWorm.UpperBound.NormalForm"
+      ]
+    },
+    "MoserWorm.UpperBound.NormalForm": {
+      "file": "MoserWorm/UpperBound/NormalForm.lean",
+      "deps": [
+        "MoserWorm.UpperBound.PathOrder"
+      ]
+    },
+    "MoserWorm.UpperBound.PathOrder": {
+      "file": "MoserWorm/UpperBound/PathOrder.lean",
+      "deps": [
+        "MoserWorm.UpperBound.FiniteWitness",
+        "MoserWorm.Common.Area"
+      ]
+    },
+    "MoserWorm.UpperBound.FiniteWitness": {
+      "file": "MoserWorm/UpperBound/FiniteWitness.lean",
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ]
+    },
+    "MoserWorm.Common.Defs": {
+      "file": "MoserWorm/Common/Defs.lean",
+      "deps": []
+    },
+    "MoserWorm.Common.Area": {
+      "file": "MoserWorm/Common/Area.lean",
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ]
+    },
+    "MoserWorm.UpperBound.Shape": {
+      "file": "MoserWorm/UpperBound/Shape.lean",
+      "deps": [
+        "MoserWorm.Common.Area",
+        "MoserWorm.UpperBound.Escape",
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ]
+    },
+    "MoserWorm.UpperBound.Escape": {
+      "file": "MoserWorm/UpperBound/Escape.lean",
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Spec": {
+      "file": "MoserWorm/UpperBound/Certificate/Spec.lean",
+      "deps": []
+    },
+    "MoserWorm.UpperBound.ContactOrder": {
+      "file": "MoserWorm/UpperBound/ContactOrder.lean",
+      "deps": [
+        "MoserWorm.UpperBound.NormalForm",
+        "MoserWorm.UpperBound.Certificate.RealSound"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.RealSound": {
+      "file": "MoserWorm/UpperBound/Certificate/RealSound.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Extraction",
+        "MoserWorm.UpperBound.Shape",
+        "MoserWorm.UpperBound.Length"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Extraction": {
+      "file": "MoserWorm/UpperBound/Certificate/Extraction.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Coverage"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Coverage": {
+      "file": "MoserWorm/UpperBound/Certificate/Coverage.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Families",
+        "MoserWorm.UpperBound.Certificate.Partition"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Families": {
+      "file": "MoserWorm/UpperBound/Certificate/Families.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Rows"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Rows": {
+      "file": "MoserWorm/UpperBound/Certificate/Rows.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Checker"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Checker": {
+      "file": "MoserWorm/UpperBound/Certificate/Checker.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ]
+    },
+    "MoserWorm.UpperBound.Certificate.Partition": {
+      "file": "MoserWorm/UpperBound/Certificate/Partition.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Checker"
+      ]
+    },
+    "MoserWorm.UpperBound.Length": {
+      "file": "MoserWorm/UpperBound/Length.lean",
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ]
+    },
+    "CandidateGlobalNormalsFast": {
+      "file": "CandidateGlobalNormalsFast.lean",
+      "deps": [
+        "RecipeData",
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ]
+    },
+    "RecipeData": {
+      "file": "RecipeData.lean",
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ]
+    },
+    "RouteClosed": {
+      "file": "RouteClosed.lean",
+      "deps": [
+        "GeometricRoute"
+      ]
+    },
+    "GeometricRoute": {
+      "file": "GeometricRoute.lean",
+      "deps": [
+        "RouteLeaf"
+      ]
+    },
+    "RouteLeaf": {
+      "file": "RouteLeaf.lean",
+      "deps": [
+        "Shard015"
+      ]
+    },
+    "Shard015": {
+      "file": "Shard015.lean",
+      "deps": [
+        "Routing",
+        "Shard014"
+      ]
+    },
+    "Routing": {
+      "file": "Routing.lean",
+      "deps": []
+    },
+    "Shard014": {
+      "file": "Shard014.lean",
+      "deps": [
+        "Routing",
+        "Shard013"
+      ]
+    },
+    "Shard013": {
+      "file": "Shard013.lean",
+      "deps": [
+        "Routing",
+        "Shard012"
+      ]
+    },
+    "Shard012": {
+      "file": "Shard012.lean",
+      "deps": [
+        "Routing",
+        "Shard011"
+      ]
+    },
+    "Shard011": {
+      "file": "Shard011.lean",
+      "deps": [
+        "Routing",
+        "Shard010"
+      ]
+    },
+    "Shard010": {
+      "file": "Shard010.lean",
+      "deps": [
+        "Routing",
+        "Shard009"
+      ]
+    },
+    "Shard009": {
+      "file": "Shard009.lean",
+      "deps": [
+        "Routing",
+        "Shard008"
+      ]
+    },
+    "Shard008": {
+      "file": "Shard008.lean",
+      "deps": [
+        "Routing",
+        "Shard007"
+      ]
+    },
+    "Shard007": {
+      "file": "Shard007.lean",
+      "deps": [
+        "Routing",
+        "Shard006"
+      ]
+    },
+    "Shard006": {
+      "file": "Shard006.lean",
+      "deps": [
+        "Routing",
+        "Shard005"
+      ]
+    },
+    "Shard005": {
+      "file": "Shard005.lean",
+      "deps": [
+        "Routing",
+        "Shard004"
+      ]
+    },
+    "Shard004": {
+      "file": "Shard004.lean",
+      "deps": [
+        "Routing",
+        "Shard003"
+      ]
+    },
+    "Shard003": {
+      "file": "Shard003.lean",
+      "deps": [
+        "Routing",
+        "Shard002"
+      ]
+    },
+    "Shard002": {
+      "file": "Shard002.lean",
+      "deps": [
+        "Routing",
+        "Shard001"
+      ]
+    },
+    "Shard001": {
+      "file": "Shard001.lean",
+      "deps": [
+        "Routing",
+        "Shard000"
+      ]
+    },
+    "Shard000": {
+      "file": "Shard000.lean",
+      "deps": [
+        "Routing"
+      ]
+    },
+    "DetailedLeaf": {
+      "file": "DetailedLeaf.lean",
+      "deps": [
+        "RecipeBank",
+        "RecipeScale",
+        "RouteClosed"
+      ]
+    },
+    "RecipeBank": {
+      "file": "RecipeBank.lean",
+      "deps": [
+        "RecipeDataChecked",
+        "Recipe"
+      ]
+    },
+    "RecipeDataChecked": {
+      "file": "RecipeDataChecked.lean",
+      "deps": [
+        "RecipeData"
+      ]
+    },
+    "Recipe": {
+      "file": "Recipe.lean",
+      "deps": [
+        "TerminalGeometry",
+        "SparseProjection"
+      ]
+    },
+    "TerminalGeometry": {
+      "file": "TerminalGeometry.lean",
+      "deps": [
+        "TerminalRows"
+      ]
+    },
+    "TerminalRows": {
+      "file": "TerminalRows.lean",
+      "deps": [
+        "TerminalSound"
+      ]
+    },
+    "TerminalSound": {
+      "file": "TerminalSound.lean",
+      "deps": [
+        "PrefixSound"
+      ]
+    },
+    "PrefixSound": {
+      "file": "PrefixSound.lean",
+      "deps": [
+        "Checker"
+      ]
+    },
+    "Checker": {
+      "file": "Checker.lean",
+      "deps": []
+    },
+    "SparseProjection": {
+      "file": "SparseProjection.lean",
+      "deps": [
+        "TerminalRows"
+      ]
+    },
+    "RecipeScale": {
+      "file": "RecipeScale.lean",
+      "deps": [
+        "Recipe"
+      ]
+    },
+    "WitnessRoute": {
+      "file": "WitnessRoute.lean",
+      "deps": [
+        "CandidateArc",
+        "RouteClosed",
+        "PhysicalPoses",
+        "CandidateGlobalWorld"
+      ]
+    },
+    "CandidateArc": {
+      "file": "CandidateArc.lean",
+      "deps": [
+        "CandidateContact"
+      ]
+    },
+    "PhysicalPoses": {
+      "file": "PhysicalPoses.lean",
+      "deps": [
+        "CandidateShape"
+      ]
+    },
+    "CandidateGlobalWorld": {
+      "file": "CandidateGlobalWorld.lean",
+      "deps": [
+        "CandidateWorld",
+        "CandidateGlobalNormalsFast",
+        "CandidateArc"
+      ]
+    },
+    "CandidateWorldClassification": {
+      "file": "CandidateWorldClassification.lean",
+      "deps": [
+        "CandidateLocalWorld",
+        "CandidateTerminalClassification"
+      ]
+    },
+    "CandidateTerminalClassification": {
+      "file": "CandidateTerminalClassification.lean",
+      "deps": [
+        "MoserWorm.UpperBound.ContactOrder",
+        "TerminalLabels"
+      ]
+    },
+    "TerminalLabels": {
+      "file": "TerminalLabels.lean",
+      "deps": [
+        "TerminalSound"
+      ]
+    },
+    "ActualEscapes": {
+      "file": "ActualEscapes.lean",
+      "deps": [
+        "DetailedLeaf",
+        "WitnessRoute",
+        "RecipeFrozenJoin",
+        "RecipeBankAccess",
+        "ActualSelected"
+      ]
+    },
+    "RecipeFrozenJoin": {
+      "file": "RecipeFrozenJoin.lean",
+      "deps": [
+        "RecipeRoutingJoin",
+        "CandidateGlobalNormalsFast"
+      ]
+    },
+    "RecipeRoutingJoin": {
+      "file": "RecipeRoutingJoin.lean",
+      "deps": [
+        "RecipeBank",
+        "RouteClosed",
+        "PhysicalPoses"
+      ]
+    },
+    "RecipeBankAccess": {
+      "file": "RecipeBankAccess.lean",
+      "deps": [
+        "RecipeBank"
+      ]
+    },
+    "ActualSelected": {
+      "file": "ActualSelected.lean",
+      "deps": [
+        "ActualRay",
+        "CandidateShape"
+      ]
+    },
+    "ActualRay": {
+      "file": "ActualRay.lean",
+      "deps": [
+        "Recipe",
+        "TerminalLabels",
+        "MoserWorm.UpperBound.Escape",
+        "MoserWorm.UpperBound.Shape",
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ]
+    },
+    "MeasuredCandidate": {
+      "file": "MeasuredCandidate.lean",
+      "deps": [
+        "MoserWorm.Common.Area",
+        "CandidateShape"
+      ]
+    },
+    "CompleteNumerics": {
+      "file": "CompleteNumerics.lean",
+      "deps": [
+        "CheckedBlock00",
+        "CheckedBlock01",
+        "CheckedBlock02",
+        "CheckedBlock03",
+        "CheckedBlock04",
+        "CheckedBlock05",
+        "CheckedBlock06",
+        "CheckedBlock07",
+        "CheckedBlock08",
+        "CheckedBlock09",
+        "CheckedBlock10",
+        "CheckedBlock11",
+        "CheckedBlock12",
+        "CheckedBlock13",
+        "CheckedBlock14",
+        "CheckedBlock15",
+        "CheckedBlock16",
+        "CheckedBlock17",
+        "CheckedBlock18",
+        "CheckedBlock19",
+        "CheckedBlock20",
+        "CheckedBlock21",
+        "CheckedBlock22",
+        "CheckedBlock23",
+        "CheckedBlock24",
+        "CheckedBlock25",
+        "CheckedBlock26",
+        "CheckedBlock27",
+        "CheckedBlock28",
+        "CheckedBlock29"
+      ]
+    },
+    "CheckedBlock00": {
+      "file": "CheckedBlock00.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock01": {
+      "file": "CheckedBlock01.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock02": {
+      "file": "CheckedBlock02.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock03": {
+      "file": "CheckedBlock03.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock04": {
+      "file": "CheckedBlock04.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock05": {
+      "file": "CheckedBlock05.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock06": {
+      "file": "CheckedBlock06.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock07": {
+      "file": "CheckedBlock07.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock08": {
+      "file": "CheckedBlock08.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock09": {
+      "file": "CheckedBlock09.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock10": {
+      "file": "CheckedBlock10.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock11": {
+      "file": "CheckedBlock11.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock12": {
+      "file": "CheckedBlock12.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock13": {
+      "file": "CheckedBlock13.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock14": {
+      "file": "CheckedBlock14.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock15": {
+      "file": "CheckedBlock15.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock16": {
+      "file": "CheckedBlock16.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock17": {
+      "file": "CheckedBlock17.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock18": {
+      "file": "CheckedBlock18.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock19": {
+      "file": "CheckedBlock19.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock20": {
+      "file": "CheckedBlock20.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock21": {
+      "file": "CheckedBlock21.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock22": {
+      "file": "CheckedBlock22.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock23": {
+      "file": "CheckedBlock23.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock24": {
+      "file": "CheckedBlock24.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock25": {
+      "file": "CheckedBlock25.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock26": {
+      "file": "CheckedBlock26.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock27": {
+      "file": "CheckedBlock27.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock28": {
+      "file": "CheckedBlock28.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    },
+    "CheckedBlock29": {
+      "file": "CheckedBlock29.lean",
+      "deps": [
+        "DetailedLeaf"
+      ]
+    }
+  },
+  "files": {
+    "UpperAudit.lean": "8371811b6b23cb05d0a42b8a417b3e8ec1bd02f808496b10bca73b99bbe9ae2f",
+    "WormUpperBound.lean": "c2b13a741cbe8e3fb54b4bf7ba535d67639eb6aa7b28563efd80ef4e56181931",
+    "GeometricConclusion.lean": "7b01c417ad8dfa64825f9d595f39e10ee5fe246d13a7e4733c30542c426e94a2",
+    "JoinedContact.lean": "fdbb4b47f30bafcaa8ff6fd01f2d114e478b47ffe828f710241870c9c47a50b5",
+    "LocalTableBridge.lean": "ee1b1f8f97dc62de4fdf7ded879a59c547ee0492b4a9b8874a910b7dc3b50305",
+    "CandidateLocalWorld.lean": "6247ee2cef565c0ac9b8709ce7931a1114385bfc6c17fb851139bf84a3215baa",
+    "CandidateWorld.lean": "3354e2bf4c731512fc408c9c809d9e7758160844cb50b54f18170c1dcd0b2786",
+    "CandidateShape.lean": "fbc8df98f51fa9909b1f6a457b3bbfc557e6fd2aa1bd20c809d8163d997afacd",
+    "CandidateContact.lean": "e02442883e299ccdb7910c4a61effb13ecf85eaadf16e1b46f7eeaa1e23aa719",
+    "MoserWorm/UpperBound/NormalForm.lean": "ee78a54c6b3f3ed02aa567f7f7e019363029cc791efbaddee44b24128ae1d122",
+    "MoserWorm/UpperBound/PathOrder.lean": "b364f9f2eafe0fcee1f3f6ce76036bc557d1bfde397729cf94df65c29c837778",
+    "MoserWorm/UpperBound/FiniteWitness.lean": "b16000a5f16c7287c5e135c3c75406bc906394d417d8d2c5d73bafb9992a516f",
+    "MoserWorm/Common/Defs.lean": "5b4091672f2bf5861c2593de2660bef1a02e63b29ff7b4784be156cf0f4d497a",
+    "MoserWorm/Common/Area.lean": "85600b138af47069b4810551ede4450dc6fd0c78b884c7662feb5eaccb0f3b6e",
+    "MoserWorm/UpperBound/Shape.lean": "ec9167f236344a98d1e0ae2783933c8780317ba596eb6851707133dc7f41a85f",
+    "MoserWorm/UpperBound/Escape.lean": "72293c7c151ae1294b68691b3de16d1da858b173db9b2cc9d9722dc4acbdeaa3",
+    "MoserWorm/UpperBound/Certificate/Spec.lean": "1b390534e6e0e7727a939ed765b6a3bad2d422804f98c5be69ec41fb845e482a",
+    "MoserWorm/UpperBound/ContactOrder.lean": "be74fbbc1deb9063ea2e77e90b20bdb30c59c03e5118b13014dd17489399e0d3",
+    "MoserWorm/UpperBound/Certificate/RealSound.lean": "ada44c4043690b0b1344ba323e33d196e5b8bcfe5e4b14f85792a210d51c8884",
+    "MoserWorm/UpperBound/Certificate/Extraction.lean": "269984e534b8c691ab5ebfde82410f664959ebb8b8a94b2167b0c95f72899e3d",
+    "MoserWorm/UpperBound/Certificate/Coverage.lean": "38e369bc149e817977d173b169056d4e550f0ce2db36e131c4d455ed937a2559",
+    "MoserWorm/UpperBound/Certificate/Families.lean": "52c922e212f89760b521a119e85269fb5d5d954a31fd1c52210f11cc0f2cc95d",
+    "MoserWorm/UpperBound/Certificate/Rows.lean": "20fc6572153cb302ec38bf17dff5d41f6f5a7fb1ce917f217a212bbf763f54a2",
+    "MoserWorm/UpperBound/Certificate/Checker.lean": "51c3cfe3e4f44da5a5cd5bf7e028cf3771551066657981767efd01ec1cb0a812",
+    "MoserWorm/UpperBound/Certificate/Partition.lean": "a73781709a750c11a3c8e959c8f5f41628accc353e81c92ea07801aa249f5786",
+    "MoserWorm/UpperBound/Length.lean": "53ebc7429c34a8766a087d60d886cfaf0e602dabf048e6bd05c72afc97547c26",
+    "CandidateGlobalNormalsFast.lean": "6d2dfc973f66b21ea33b9de572b537425e96667a6110eb4b733316d4168912b3",
+    "RecipeData.lean": "c15dade067f8f5ae695d976e3374f4ecbd7094fc6cd42222a92b7c64ffd4b7ae",
+    "routes.json": "d8944ef7f8336fa6953598e73ce443367ace652b078b32d0fbf78b38bbeffc2c",
+    "tables.json": "26763f2b846677d284cf379e1eea7c9844405a11dda4c26d757d567a8e78d224",
+    "global.json": "f41695547fdfe87ffc3b5e910d4fe0b3327487ae65dd0e42996477304f325c03",
+    "poses.json": "244a45b2b5f3bf0d15aa142bf4d848dbb2592a6fa35a6c2f7c6184c67e26662e",
+    "bank.json": "92fd51bcb509f21ff93f8179ea17bf2aadfc41fb21c96e6bce4fdb08c5649fa0",
+    "recipes.json": "2c3557eb023fe03fa679ef96a87d3f42b6365fb4c2e69601b17bd43fb38e3571",
+    "RouteClosed.lean": "4d5d91ba2ed2f8ef1d084add3594d76b89bdc5a599075448e863b47608ae935d",
+    "routing-tables.json": "d8944ef7f8336fa6953598e73ce443367ace652b078b32d0fbf78b38bbeffc2c",
+    "routing-metadata.json": "92c496b2a3f8ab6467e305b0be5bfd790df6cd63d14746ad2fd6576baed8da62",
+    "GeometricRoute.lean": "757083f184e006c6124595bdd04ef3c549b75e6c87ba9a0d1697c04851064581",
+    "RouteLeaf.lean": "071e27e9d03d1a5ffca05b9531a1165dda595b6b260e58a24a93778b56e3ca74",
+    "Shard015.lean": "c445d956172c7dd91ac11678c417a9edbde965ae193a6b6b4be9b787c77e5f48",
+    "Routing.lean": "6c2dc87d603ffd7a6a1ddaca6570d9e8dc9824bd24f331cdc2fb71cb59ddb9d0",
+    "Shard014.lean": "916d3c4c6df5ed3331e5c91696e08e399e7d07588d51449070541518cee47114",
+    "Shard013.lean": "e5d3604b3bec747bb3e67df6985851dac2c18dbd9cb910bfb1aef16189b39859",
+    "Shard012.lean": "f22cb8e4c187b12541b18a5a38e1864a1d4ee911b58f18cbe5e98c818fafb39d",
+    "Shard011.lean": "f858d864342220a77967c805f0eb4f9e3590eb1aba65cdf9a595a446b1cc7aab",
+    "Shard010.lean": "08b52e0e80dbee02f1a8011e45d307b277853b2a3f384e94dff571d8415371b5",
+    "Shard009.lean": "36c9f4ce4cd411113c67e0a32e9bf613d4627c97ee45695d0d0b6e1d0f27df7f",
+    "Shard008.lean": "6d5db5be76e01f86efdae8c7ddda82dbc788ae94844c8c8f3c1b4847bee99cd0",
+    "Shard007.lean": "9fe84ff408099770f5b5bf6aac36da8f4c83d3ae8b633ab7a24b7e43b7bcf7c8",
+    "Shard006.lean": "75fdb893ae9cdddc1c7278898a43262cb95be2f0ca64484f023bdf4b783e4980",
+    "Shard005.lean": "79cc30d8943f28bf235fece4ad404139905d8fcdbb9ae3f5dba1d9c1e6e7075c",
+    "Shard004.lean": "8a30c53262f29928e520aa84460e3b7a066a43aad1c3982ac760bba3c84d032e",
+    "Shard003.lean": "ecc3e3d86b44342704a61604a1151c434c5fd4824a0915b64dcc2ca7a4191242",
+    "Shard002.lean": "aab8b5297bf62470edfa786421cf35d5316c30d93a20b4ae6ce9c7420b7925f6",
+    "Shard001.lean": "428045b9fc499841d4612be9096a6b4e5a8f42315fa0ffaa4928e7e5b1f78e3d",
+    "Shard000.lean": "33837c5bb7e09547d93e5008cf868a5b85a274cab089e133d2612ef6164bd1e2",
+    "DetailedLeaf.lean": "3d800f4efc55e02b4d19dd4aeee2d8af41a1f7dd8c58322caacadf72e4c25459",
+    "RecipeBank.lean": "ef2920c6b93d483176ce620cfd29beb479f1607f9925923f784c13a5bdc7a024",
+    "RecipeDataChecked.lean": "1b38a6b41aadda2b79852bc9abceb190de3d64952578ca3ac5c1bc3bb9990470",
+    "Recipe.lean": "759fa10acf3da1f405034c544f90b314d8db04f346b568bd08ac35dda1abf395",
+    "TerminalGeometry.lean": "0c25684b3eb4701e634bbadc8d78837092555714572998e19fc6ec44116c1642",
+    "TerminalRows.lean": "5e749f68b957dce152f37cb20c2bafeafcbd1fe94102609e2f5a548a6983d814",
+    "TerminalSound.lean": "8ca37eafda6bc941dad43853d754bffa1d15435a1967491bed0d52eb569944ee",
+    "PrefixSound.lean": "d15869a019e8047b1b6f90a93084081287f8698da18d9dc70d9eb88318ded8ba",
+    "Checker.lean": "e1a5cd1102eff6dab77bfeb8996eacdda8a517d1b62312ef410a5dea0ea63ca3",
+    "SparseProjection.lean": "e2277f3d01e67736609a04fb4e85196bfc9b7513af5ca8309c22b74ca1906590",
+    "RecipeScale.lean": "ca95d0f989e05c7be197ae5f324841260ffdad66fce975694ca6b3077e9a9b9e",
+    "WitnessRoute.lean": "7ec9b9f46b89acc92cc1095843525d3d72c4b2dde58d70e4cbce57367103759f",
+    "CandidateArc.lean": "359c6f434b15c4b0613e8b02541aebffa6e3d43e2498258c03f2819f723b92a1",
+    "PhysicalPoses.lean": "b276d42d4c52bb9ffa6cf6080c9dcc721ff6d38cd1156cd344dc4ccd08a8cb56",
+    "CandidateGlobalWorld.lean": "6dc3161c4e35b623a0ac239f915a36dd0260beab2e9183d376a19cb5f61e32f0",
+    "CandidateWorldClassification.lean": "d848976ad2e67b6bee7220ea3b515558d9fbcdbbda1bbdf30891d3089f24f62c",
+    "CandidateTerminalClassification.lean": "94f4af2ec7de1fcc73ccabe79cf0abd95756618be160f1b8a99a8e1128e99b33",
+    "TerminalLabels.lean": "3517aeee3e7954e73bb3e2ca62414418248a46f6c968b8275d8cdb4919055cfe",
+    "ActualEscapes.lean": "26ad7abfe762d5ebcbeb8f1625ec2bba94271bfbb9ce3cf3283dd34a2da9d986",
+    "RecipeFrozenJoin.lean": "34b26d1d4833380a4d434b9f746602948fcc06c6854100223de3a11888bf6eb7",
+    "RecipeRoutingJoin.lean": "6f0ec3aa31dbd4a18092a7de10355249ce0a0ad43871ccfc2dce057a1f84c837",
+    "RecipeBankAccess.lean": "aa21ed21d86aac73cc4e664fc99fdbf6b1fe13ff7a01463eca0326ce39efa2eb",
+    "ActualSelected.lean": "97e4762e1386293882c9c6c03f2435d38c0b60d2533afb8bbdbd1ec332ff68e2",
+    "ActualRay.lean": "f965f8dfd298f00892bd69de830ac6a62d9e59b63b24072a023094db5ebabbfe",
+    "MeasuredCandidate.lean": "fedf4afa62bebf93c2b1c128804eac12bb5b7ef8d051359530a698a1ea748fbb",
+    "CompleteNumerics.lean": "e7fa1c3bfadd0d9f2ab603710ca0cf9ae3a472ea63b38120d3f5147404eeaa4f",
+    "CheckedBlock00.lean": "ca872ce1745005c90cf141b964e9cff709b638c52a0af0a98d6e676611ebe204",
+    "payload/part000.json": "7215a7c352c8e5072470ca97ccf9925b395c9df26dfed488dc0f926fdf5e29fc",
+    "CheckedBlock01.lean": "50d321489b852ca2f39711cc9de9f46ff145721f11a8006b24f4f7d84b63a4ea",
+    "payload/part001.json": "fae4b6127037e556c9ccfd897b6de1315b480c1489cd5416ebc7a6a22b71c67c",
+    "CheckedBlock02.lean": "0ee1698bcfe07daf3f32c173aabc72b1d2354da745439522b490796b2f4114b1",
+    "payload/part002.json": "805d7305f767ceee1e8430a9850131c2f148a25deadc690ec9a88eed5d16d5ad",
+    "CheckedBlock03.lean": "7963d373443294ffe32ca21e1ed6cefc1db126568b8929446ae9dbe2e4d11c4c",
+    "payload/part003.json": "a12f67b401e98faf093a3081d90aacf77e2146ddef7de728365cedfcc4263536",
+    "CheckedBlock04.lean": "b471b77588239c4713d1d54eb2b12d4abdee24f93e557ccd71f25f32476cb52a",
+    "payload/part004.json": "f9e08c9a3dac1df829a55685e58971e4a09c530397c721a967fdaac42856e71d",
+    "CheckedBlock05.lean": "96cef0c6323b43937cab3b172324ff875a81093b6f84a6835d199b3faedf1650",
+    "payload/part005.json": "dd15b4a07fb9f9ad7f767482608584648400b3e9833914aabfded9c0304160bc",
+    "CheckedBlock06.lean": "a08cb8895150ff15f80f59680546115a9be54bd5d1e04b8da094d3a52da70eb6",
+    "payload/part006.json": "97f7a72017f73cdff117cde93bdcaae4de8ccc7ddf3a5876dea2136bc9780875",
+    "CheckedBlock07.lean": "93a30916ee7c0dcfa38e34aa7779039f8224b312c4bc71c592b282a1b45960ae",
+    "payload/part007.json": "80dffcc0629f515ae07b91bab0994397e2eb0a8d45c8f8794483daad0cbe111c",
+    "CheckedBlock08.lean": "a50cdce0aad64b9f76f695c3c32f34ffbda11d2e8c7ee1b80d537b7d2b74540d",
+    "payload/part008.json": "afffaac0915f3c4ef582d286de2fa74fbf74556dd378e11d214a44f0a809344a",
+    "CheckedBlock09.lean": "047e13a7e02e0e1d090a28e2a889631d719c62b1f3d908b8855e143be36a8198",
+    "payload/part009.json": "1b0f6fc9a9bbe0e56710eb3a99aab9bfcca022fb510f1aaad486f4a6612ed2d7",
+    "CheckedBlock10.lean": "5bc7d92258bfc75f33195674afbb9df1f76bd2878a257323d302950c73803cac",
+    "payload/part010.json": "da398727bb178d5b79957c8f3033c6f57d08b87fe6c215626fe2947d607828c7",
+    "CheckedBlock11.lean": "46e544440d18898061696e48fcfebd88f0d7db2edaeb0f5e38a1ae1dca2d7636",
+    "payload/part011.json": "b28c86a4b8e81ba5ac6572a3b12a6cf1bcd9ddd2ac1c0623f74d40701475b539",
+    "CheckedBlock12.lean": "788a47c7629e6eab03c8a2feea319da267ad34ecdb890bb35199c67b86783620",
+    "payload/part012.json": "6f51d306a29ae024666c2314fe2c92ac141e4d49f6766a2ef53da2063379cfb8",
+    "CheckedBlock13.lean": "ae08a9995e380753978af4cf0761c126aef6ce3a59876c4709db9d53c23a3d58",
+    "payload/part013.json": "862cf2a100b76a18b739f28eea5e74773145b94e5626a26149d1e0740cd7f02f",
+    "CheckedBlock14.lean": "7e108eb0e905a9d321ce60329e3cc76d12fa57cd73137df90734bee6ea09b84e",
+    "payload/part014.json": "d3c1d3ff7d573cbae98a31328ef1a75dfb2b8776ffc4874135f9d6a8d3481049",
+    "CheckedBlock15.lean": "7fcc943b498bcdf9410cda4553faeaad6e4e8cf24a4df4f2c9b29db7b411b0b7",
+    "payload/part015.json": "a42ede0bcf042504bf0faca57c7cb570a8f1ad15ea397cb830c3060175d9e604",
+    "CheckedBlock16.lean": "9e94ee5705f3003ff440a86e3781a23724792dc346ccf62aec7d53d5d33f4dd8",
+    "payload/part016.json": "c3e6802e4c0cfd0ac889397fd634dd3e09a462acf75f4172a32a02f649737638",
+    "CheckedBlock17.lean": "f8fbe97f68bee44b8655d65b990b8b08bfb0fd0dab0a322390a1c44977ac71b4",
+    "payload/part017.json": "d2c82d4ff65540f1ff8353766d14259b8e3fd37dd892d3e454cf6ad5721c356b",
+    "CheckedBlock18.lean": "920b8af125cf3b285a3bbf93c752f23d968e824d40e361d47b971a1234bc8e75",
+    "payload/part018.json": "9e035da6a29ff507d876cb535dabcc29161676afb61171167cd2083c91df4bdf",
+    "CheckedBlock19.lean": "60e7ea5c134b9a1504b9772663ae6681f5ada2de58371e1667801075e0cde8d6",
+    "payload/part019.json": "cc72ecb8b329ca4ae97426629e96b0236355225c4477821337a52ab7df19925c",
+    "CheckedBlock20.lean": "b08d0fc680746a41345c53c7d997da8804ded42a877f6942acae20a12bf8784b",
+    "payload/part020.json": "8a9971fb9a45c7609dfeb66ff54a14fe763705ab9a02ec163a3a065da0539909",
+    "CheckedBlock21.lean": "365a2f03b64fe9ac7e99326824647fcf852692a917d97b89515847736397677c",
+    "payload/part021.json": "b576afe3273d7faf5976069e24976b38b6820eac92f76c9fd8e8b5bab6a3a0b3",
+    "CheckedBlock22.lean": "8bf8261da1e41bcdf0cdab8069eecfd2e7cb94fec9df7f11fec56aa65f5462b2",
+    "payload/part022.json": "7fea4831f4340951e03a03338f07802d753745961c76937abe247afb0ce83f95",
+    "CheckedBlock23.lean": "348f8936ee78a9da3aa6c11680b4837ae8e3be4838e3cee22ebb53e15172915b",
+    "payload/part023.json": "3a681010c9bb9aeeea66faa178a2d86f0ddfcdb1ef6b02f69a23edd9756d3e31",
+    "CheckedBlock24.lean": "cb2c0f173c1776b6ab6e7f8703d5cf16a812b7ba3b234dbe1e90668ea126921a",
+    "payload/part024.json": "6d966fe058b21cef6bad9443bdf16d97f74082809751969e415ac9c0f707d142",
+    "CheckedBlock25.lean": "d6f02db1b79df5b4c19bc7b155dea2ee65a8b73b56e93d0d22adf35bca992aef",
+    "payload/part025.json": "e507d803c96e3360b3e2123e433b1c3699e3ba024dc33f84e02fe8c3215cb4e2",
+    "CheckedBlock26.lean": "cf2b4146b4bcc65b4c5d55a7f2153af9ea6e9f903fb17a9d88a26ae617eade86",
+    "payload/part026.json": "00a0e8ca94b5c09a0d678b3429a90fbd9ee5a63db685798381b53886924f5907",
+    "CheckedBlock27.lean": "c3b7c5fe858e31dfedaf08b03183946d1c0892cb1ec4228f4bcad93e865b18df",
+    "payload/part027.json": "d59931bf147a4a2701c1deddd238898bd250295524dc3f2cf730496edb334a2b",
+    "CheckedBlock28.lean": "eb6871a0bd1ae56a88e51f90fee4808506fc56653ee73aa3e396f24043bc4644",
+    "payload/part028.json": "4ba7d287319c5d2bb6b4bc56e8eaf5c9e53e308350b918783609cb8c0871f1d8",
+    "CheckedBlock29.lean": "8d8bc7c907e20c54668b1742419509bd0527bb8da0b59d520ce11dd6b6e18faf",
+    "payload/part029.json": "3ea6fb41d5c313a6c099a6535fc776991b50a3bf305bfec0527b471f9a14237b",
+    "upstream/LICENSE": "e74b5d16da388425ae5bd2bb9fa384749198717dd77b7c24bb394b49c959016c",
+    "upstream/CITATION.cff": "78d96646a050bdd70d732f920b534fe2ecf4de09148a85ad07456508b2c387a3",
+    "upstream/lake-manifest.json": "a2323ba6f033407c12387daf05949ba0b9aabd203c9cb864df61a9e635fc111c",
+    "upstream/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71",
+    "\u4e0a\u754c\u8bc1\u660e.txt": "5bf7fae0e0a853d06a7725e9bc3ad8b3c5db1620160a173ab0448886fc893171",
+    "replay.py": "9990535b42e3833fcce519ef050f6c45325804cd0bbcddd8c4a1903d01a994b2",
+    "\u8bf4\u660e.txt": "8112fc9c4be7d566b5f10809f08c4054f8568a3c0fc76bbad0adb2a99fd00ff3"
+  }
+}

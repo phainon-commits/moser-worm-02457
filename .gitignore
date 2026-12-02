@@ -1,0 +1,12 @@
+*.olean
+*.ilean
+*.c
+replay-logs/
+replay-work/
+build*/
+__pycache__/
+*.pyc
+*.aux
+*.log
+*.out
+*.toc

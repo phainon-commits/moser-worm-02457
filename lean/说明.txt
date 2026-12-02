@@ -1,0 +1,13 @@
+Moser 蠕虫凸通用覆盖的四边形上界
+
+主定理位于 WormUpperBound.lean。CheckedWorm.candidate_covers 只假设参数曲线在 [0,1] 的总变差至多 1。覆盖的含义是存在一个欧氏平面等距变换，把整条曲线的迹放进同一个固定四边形。CheckedWorm.moser_optimalArea_le 把这个构造接入凸通用覆盖面积的下确界。MeasuredCandidate.lean 给出精确有理顶点、四个半平面和 Lebesgue 面积。
+
+实际曲线到终叶的入口为 WitnessRoute.lean。GeometricConclusion.lean 将选中的真实接触次序、四种前缀形状及其补集同该叶的整数界和姿态不等式相连。CompleteNumerics.lean 通过三十个区块给出每个终叶所需的数值前提。证明中多项有限计算使用 native_decide，因此有限证书运算还依赖 Lean 的原生求值机制。编译的公理依赖由 #print axioms 列出。
+
+在 E 盘解压此包，安装 Lean 4.33.1 并准备 mathlib 缓存，版本为 0df444a360eaa60ab8c11dca51a86af692955474。manifest.json 提供全部应用模块的依赖图，以及模块、数据和附带文件的 SHA-256。本机复验命令如下。
+
+python -B replay.py --lean E:/Codex/2026-12-02/worm-interface/contact/lean-4.33.1-windows/bin/lean.exe --mathlib E:/Codex/2026-12-02/worm-interface/contact/mathlib-v4.33.1 --jobs 2
+
+从头编译时，replay.py 在解压目录写 .olean 及各模块的 replay-logs。包内带有应用证明和证书输入，不含编译器与 mathlib 缓存。上游使用 Ethan Keller 的 MoserWorm 几何模块，来源与原许可列于 upstream 子目录。原文为 https://arxiv.org/abs/2609.21968 ，代码仓库为 https://github.com/ethan-keller/moser-worm-improved-bounds 。
+
+第五虫比较的独立区间证书位于原工作目录的 fifth 文件夹。
