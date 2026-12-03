@@ -28,12 +28,43 @@ jobs:
         run: |
           curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+name: Verify Lean 4.33.1 Upper Bound (< 0.2457)
 
-      - name: Verify Lean toolchain
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Free disk space on runner
         run: |
-          elan which lean
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify all 149 input SHA-256 hashes
+        run: |
+          python3 -B lean/replay.py --lean /bin/true --mathlib /tmp --check-inputs
+
+      - name: Install elan and Lean 4.33.1
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain leanprover/lean4:v4.33.1
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Download and verify Lean 4.33.1 toolchain
+        run: |
           lean --version
-          elan which leanchecker
+          LEAN_BIN="$(elan which lean)"
+          echo "LEAN_BIN=$LEAN_BIN"
+          ls -l "$(dirname "$LEAN_BIN")/leanchecker"
 
       - name: Fetch pinned Mathlib4 checkout and precompiled cache
         run: |
@@ -55,7 +86,7 @@ jobs:
       - name: Run UpperAudit and independent leanchecker kernel replay
         run: |
           LEAN_BIN="$(elan which lean)"
-          LEANCHECKER_BIN="$(elan which leanchecker)"
+          LEANCHECKER_BIN="$(dirname "$LEAN_BIN")/leanchecker"
           LEAN_LIB="$(dirname "$(dirname "$LEAN_BIN")")/lib/lean"
           MATHLIB_DIR="$HOME/mathlib4-pinned"
           PKG_PATHS=""
@@ -66,6 +97,10 @@ jobs:
           done
           export LEAN_PATH="$PWD/lean:$LEAN_LIB:$MATHLIB_DIR/.lake/build/lib/lean${PKG_PATHS}"
           cd lean
+          echo "=== Transitive Axiom Audit ==="
+          "$LEAN_BIN" -s 131072 --root="$PWD" UpperAudit.lean
+          echo "=== Independent leanchecker Kernel Replay ==="
+          "$LEANCHECKER_BIN" --verbose WormUpperBound
           echo "=== Transitive Axiom Audit ==="
           "$LEAN_BIN" -s 131072 --root="$PWD" UpperAudit.lean
           echo "=== Independent leanchecker Kernel Replay ==="
