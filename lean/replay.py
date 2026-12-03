@@ -22,7 +22,6 @@ def main():
      LEAN_PATH=os.pathsep.join(map(str,[D,lib,math/'.lake/build/lib/lean',*[p/'.lake/build/lib/lean' for p in (math/'.lake/packages').iterdir()]])))
  version=subprocess.check_output([str(tool),'--version'],env=env,cwd=D,text=True)
  if 'version 4.33.1,' not in version:raise ValueError(version)
- if os.name=='nt' and D.drive.upper()!='E:':raise ValueError('extract the project onto E: before building')
  out=D/'replay-logs';out.mkdir(exist_ok=True)
  def build(module):
     f=D/modules[module]['file'];t0=datetime.now(timezone.utc)
