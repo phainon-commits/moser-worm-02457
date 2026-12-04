@@ -1,47 +1,61 @@
-# A Lean 4 Certified Rational Quadrilateral Cover for Moser's Worm Problem ($\alpha < 0.2457$)
+# Lean-verified upper bounds for Moser's worm problem
 
-This repository contains the Lean 4.33.1 formal proof, finite certificate data, and draft manuscripts establishing an improved upper bound for **Moser's worm problem** (convex universal covers under full planar isometries, allowing translations, rotations, and reflections):
+A compact convex rational hexagon covers every planar curve of variation at
+most one, by a planar isometry that may include reflection. The formal upper
+bound for the least area of a convex universal cover is
 
-$$\alpha \le \mathrm{area}(K) = \frac{2765719675474588725652899701444064650465681617309670337234142499118783831245040214043}{11256491523260756879785231855711970077440000000000000000000000000000000000000000000000} \approx 0.24569997407801723683\ldots < 0.245699974078018.$$
+$$\alpha < 0.245697246103941.$$
 
-This improves upon Ethan Keller's formally verified bound $0.24633\ldots$ ([arXiv:2609.21968](https://arxiv.org/abs/2609.21968)) while reusing the exact problem definitions (`MoserWorm.Common.Defs`) and upstream geometric framework without modification.
+The hexagon has area approximately `0.24569724610394088847`. Its exact rational area,
+six rational vertices, and six half-planes are recorded in
+[`paper/exact-hexagon.json`](paper/exact-hexagon.json).
 
-## Repository Layout
+## Hexagon proof and replay
 
-* `lean/` — Complete self-contained Lean 4.33.1 proof modules (104 modules), 30 terminal certificate blocks (`CheckedBlock00`–`29`, covering 22,518 terminal leaves, 8,715 distinct sparse rows, and 5,946,669 weighted row references), `replay.py`, and `UpperAudit.lean`.
-* `paper/` — Draft manuscripts and exact geometric data:
-  * `moser-worm-upper-only-arxiv.tex`: Concise English `amsart` LaTeX draft focused solely on the Lean 4 certified upper bound.
-  * `moser-worm-arxiv-draft.tex`: Full English `amsart` LaTeX draft including the upper bound and the fifth-worm lower-bound / strict-separation study.
-  * `paper-zh.txt` / `moser-worm-zh.pdf`: Chinese manuscript source and compiled PDF.
-  * `exact-data.json`: Exact rational vertices, half-planes, and area of $K$.
+- [`UpperSeal.worm_upper_bound`](lean-hexagon/UpperSealMain.lean) states compactness,
+  convexity, exact Lebesgue area, and coverage together.
+- [`UpperSeal.moser_optimalArea_lt`](lean-hexagon/UpperSealMain.lean) states the
+  strict upper bound using the upstream `optimalArea` definition.
+- [`UpperAudit.lean`](lean-hexagon/UpperAudit.lean) specifies the axiom audit.
+  The source manifest and audit are part of the replay.
 
-## Verification & Trust Base
+The replay requires Lean `4.33.1` (commit `819816b2e0a3bf405af45ae5c7af2491d8f5bee6`) and Mathlib at commit
+`0df444a360eaa60ab8c11dca51a86af692955474`. From the repository root, with Lean on the path and the pinned
+Mathlib checkout's import cache available:
 
-* **Toolchain**: Lean `4.33.1` + Mathlib commit `0df444a360eaa60ab8c11dca51a86af692955474`.
-* **Main Theorems** (`lean/WormUpperBound.lean`):
-  * `CheckedWorm.candidate_covers`: Every planar curve $\gamma : [0,1] \to \mathbb{C}$ with `eVariationOn γ (Icc 0 1) ≤ 1` fits inside $K$ via a planar isometry.
-  * `CheckedWorm.moser_optimalArea_lt`: `optimalArea < ENNReal.ofReal (245699974078018 / 10^15 : ℝ)`.
-* **Clean Cold Build & Kernel Replay**:
-  * All 104 modules compile cleanly from scratch (exit code `0`).
-  * `leanchecker --verbose WormUpperBound` exits with code `0` (~35 seconds).
-* **Axiom Audit** (`lean/UpperAudit.lean`):
-  * Zero `sorry`, zero custom axioms.
-  * Transitive dependencies: **3 standard Lean axioms** (`propext`, `Classical.choice`, `Quot.sound`) + **41 `native_decide` axioms** (30 terminal leaf blocks + 11 table/routing/normal/recipe checks).
-
-## Quick Reproduction
-
-From the `lean/` directory, given Lean 4.33.1 and a built Mathlib checkout at commit `0df444a360eaa60ab8c11dca51a86af692955474`:
-
-```bash
-python -B replay.py --lean <path-to-lean> --mathlib <path-to-mathlib> --jobs 2
+```sh
+python3 -B lean-hexagon/replay.py --check-inputs
+python3 -B lean-hexagon/replay.py --lean "$(command -v lean)" \
+  --mathlib /path/to/mathlib4 --work-parent /path/to/replay-work --jobs 1
 ```
 
-Then run an independent kernel check on the built environment:
+The second command compiles from a fresh work directory, runs the axiom audit,
+and independently replays all 74 project modules with the matching `leanchecker`. The
+[hexagon workflow](.github/workflows/verify-hexagon.yml) shows how to fetch the
+pinned cache for the imported Mathlib modules.
 
-```bash
-leanchecker --verbose WormUpperBound
-```
+## Trust base
 
-## Acknowledgments & License
+The development audit recorded the standard Lean axioms `propext`,
+`Classical.choice`, and `Quot.sound` for both theorems, plus 24
+`native_decide` entries for `worm_upper_bound` and 25 for
+`moser_optimalArea_lt`. The native entries cover finite certificate
+and exact arithmetic checks, including routing, geometric templates, and
+terminal data. Their results rely on Lean's native evaluation. The geometric
+arguments, the transfer from the certificate to curve coverage, and the
+connection to `optimalArea` are Lean proofs. Replay prints the actual
+dependencies of both main theorems.
 
-The shared definitions (`MoserWorm.Common.Defs`, `Area`) and geometric normal-form / boundary-order framework are adapted from Ethan Keller's [`moser-worm-improved-bounds`](https://github.com/ethan-keller/moser-worm-improved-bounds) under the Apache-2.0 license (see `LICENSE`).
+## Earlier quadrilateral proof and manuscripts
+
+[`lean/`](lean/) retains the earlier quadrilateral proof, with
+`optimalArea < 0.245699974078018`; its independent replay remains available.
+[`paper/`](paper/) retains the earlier quadrilateral manuscripts, Chinese PDF,
+and [quadrilateral exact data](paper/exact-data.json). The historical manuscripts
+describe the quadrilateral result and its related research. The hexagon theorem
+and its exact geometry are available separately in the paths above.
+
+## Credits
+
+The common definitions and geometric framework build on Ethan Keller's
+[moser-worm-improved-bounds](https://github.com/ethan-keller/moser-worm-improved-bounds).
