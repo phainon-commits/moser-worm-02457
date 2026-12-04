@@ -1,0 +1,728 @@
+{
+  "files": {
+    "CandidateArc.lean": "359c6f434b15c4b0613e8b02541aebffa6e3d43e2498258c03f2819f723b92a1",
+    "CandidateContact.lean": "e02442883e299ccdb7910c4a61effb13ecf85eaadf16e1b46f7eeaa1e23aa719",
+    "CandidateLocalWorld.lean": "6247ee2cef565c0ac9b8709ce7931a1114385bfc6c17fb851139bf84a3215baa",
+    "CandidateShape.lean": "fbc8df98f51fa9909b1f6a457b3bbfc557e6fd2aa1bd20c809d8163d997afacd",
+    "CandidateTerminalClassification.lean": "94f4af2ec7de1fcc73ccabe79cf0abd95756618be160f1b8a99a8e1128e99b33",
+    "CandidateWorld.lean": "3354e2bf4c731512fc408c9c809d9e7758160844cb50b54f18170c1dcd0b2786",
+    "Checker.lean": "e1a5cd1102eff6dab77bfeb8996eacdda8a517d1b62312ef410a5dea0ea63ca3",
+    "MoserWorm/Common/Area.lean": "85600b138af47069b4810551ede4450dc6fd0c78b884c7662feb5eaccb0f3b6e",
+    "MoserWorm/Common/Defs.lean": "5b4091672f2bf5861c2593de2660bef1a02e63b29ff7b4784be156cf0f4d497a",
+    "MoserWorm/UpperBound/Certificate/Checker.lean": "51c3cfe3e4f44da5a5cd5bf7e028cf3771551066657981767efd01ec1cb0a812",
+    "MoserWorm/UpperBound/Certificate/Coverage.lean": "38e369bc149e817977d173b169056d4e550f0ce2db36e131c4d455ed937a2559",
+    "MoserWorm/UpperBound/Certificate/Extraction.lean": "269984e534b8c691ab5ebfde82410f664959ebb8b8a94b2167b0c95f72899e3d",
+    "MoserWorm/UpperBound/Certificate/Families.lean": "52c922e212f89760b521a119e85269fb5d5d954a31fd1c52210f11cc0f2cc95d",
+    "MoserWorm/UpperBound/Certificate/Partition.lean": "a73781709a750c11a3c8e959c8f5f41628accc353e81c92ea07801aa249f5786",
+    "MoserWorm/UpperBound/Certificate/RealSound.lean": "ada44c4043690b0b1344ba323e33d196e5b8bcfe5e4b14f85792a210d51c8884",
+    "MoserWorm/UpperBound/Certificate/Rows.lean": "20fc6572153cb302ec38bf17dff5d41f6f5a7fb1ce917f217a212bbf763f54a2",
+    "MoserWorm/UpperBound/Certificate/Spec.lean": "1b390534e6e0e7727a939ed765b6a3bad2d422804f98c5be69ec41fb845e482a",
+    "MoserWorm/UpperBound/ContactOrder.lean": "be74fbbc1deb9063ea2e77e90b20bdb30c59c03e5118b13014dd17489399e0d3",
+    "MoserWorm/UpperBound/Escape.lean": "72293c7c151ae1294b68691b3de16d1da858b173db9b2cc9d9722dc4acbdeaa3",
+    "MoserWorm/UpperBound/FiniteWitness.lean": "b16000a5f16c7287c5e135c3c75406bc906394d417d8d2c5d73bafb9992a516f",
+    "MoserWorm/UpperBound/Length.lean": "53ebc7429c34a8766a087d60d886cfaf0e602dabf048e6bd05c72afc97547c26",
+    "MoserWorm/UpperBound/NormalForm.lean": "ee78a54c6b3f3ed02aa567f7f7e019363029cc791efbaddee44b24128ae1d122",
+    "MoserWorm/UpperBound/PathOrder.lean": "b364f9f2eafe0fcee1f3f6ce76036bc557d1bfde397729cf94df65c29c837778",
+    "MoserWorm/UpperBound/Shape.lean": "ec9167f236344a98d1e0ae2783933c8780317ba596eb6851707133dc7f41a85f",
+    "PrefixSound.lean": "d15869a019e8047b1b6f90a93084081287f8698da18d9dc70d9eb88318ded8ba",
+    "Routing.lean": "6c2dc87d603ffd7a6a1ddaca6570d9e8dc9824bd24f331cdc2fb71cb59ddb9d0",
+    "SealActualPrimitive.lean": "22f2ee0465db32a2b6c3499a1bdaf772bf818966071d3a4ea4cd6771845cf095",
+    "SealAllRecords.lean": "4c593f577f841a54dd91203b8458fcb6734da4da8af536fad5849d07ab487083",
+    "SealAllTree.lean": "f9b51547e99ef36b7a7641e6c9be82bfc7f69eb46b3d07ce763846ab4c5260d0",
+    "SealApproximate.lean": "2cebae8381b6a8e8a3db39e780f920128ede08089ddf9ae107dc6cb9239805aa",
+    "SealChordSampling.lean": "3080856a695d6289d7aef0a87f120088f096f2074a2d3a32c34b2cfeeff11bf8",
+    "SealCombineAlgebra.lean": "c2cc8d9dfa44e57c0468b611f16a59f695b71d3f2d2182c134ca99673249683e",
+    "SealCombineSound.lean": "19ca5e3d6e91851365cb2bd43980bf18ff7f771323e1693d5e267d6ebaea5ceb",
+    "SealCompactDecoding.lean": "0ea77292db5da651798c3c0032341576edc5665a487c8f1232453de18e045095",
+    "SealCorner.lean": "cbd9f7c1a5b989cae0089b21e57f11f17252d965ca635969f528c3a4260f501d",
+    "SealCornerAttach.lean": "438c25dc34d74331af2c373f8f88674feac6bcef010a7a842052d091c6672641",
+    "SealCoverage.lean": "b20469128a092ed5f1aa5696fe47cc66450b495bf37ba784460f979cfda5ce97",
+    "SealCoverageCore.lean": "52e192a7239e9972a75807e648a0124e1ec1d1214afba8c48931679caa2c48c3",
+    "SealDataBase.lean": "bc6ae955c58849cb6b50856d06dc80737d80c93abf72371fbc447168dd325f1f",
+    "SealEscapeRows.lean": "f4f0d3624512de29be715aa8f6ce6c5274f1fde931f190d107999d2e8ded9a31",
+    "SealEstimate.lean": "91d75e65c8d7210ecbdbe5a9337ffd5580e5e6460e5212a7e0dcc4a2eb2a9582",
+    "SealImpossible.lean": "e9987384f37da25b4dd8141295a75b233454e4faefaffb4639a35a57d287c32a",
+    "SealJoinSpec.lean": "030ab6b7e69eb224714a6692fdb09a91adb9ac04dff33e7f9c631f46f580bc50",
+    "SealJoinedData.lean": "7ee80f224c760d0b10790d326d7cac1f04201df19858c89e28a1344ba0cd22d6",
+    "SealLabelData.lean": "aea1239022350db7c25935071e581e0ed5dd5ed719446fa17dac9615f7bc0002",
+    "SealLeafChecks.lean": "0ee5501dced12c07ddc4019e4cdb1056e385406f3f246c8487e1e5af3480e3df",
+    "SealLocalTable.lean": "6d4f026bd8610ad105d775de49b2a916d5d8bf598700badd7809399814495330",
+    "SealLongChord.lean": "ca480977f43867ee3c54b4ae0ae06af7d9268471f004282401ee79769c63c374",
+    "SealNodeCorner.lean": "1b8658d8a1924ca0421a61e1ed9da2d75f55d52b01fc71e1caa6ca172d311699",
+    "SealPackedLeaves.lean": "9cf24fc0ed35c72cd4348fa037a6825f59121ef146ed91727a2d5fc848bc5222",
+    "SealPoseData.lean": "f3725397f9ffe2a9d7ca97e5f1916fad6db351a1e6d3af96559052378a5d6a99",
+    "SealPrimitiveChecks.lean": "bb202fa883f041e74e7513f09f4b433093a447a967210c420a6d6b7278d865a0",
+    "SealPrimitiveSemantics.lean": "20efbeb4b87f6789cba17f2281844bacde4c837619f8123309752c2e50dae938",
+    "SealPrimitives.lean": "433779f3bd80603884b673228c829f7c3887862202d8665f5df99e1328e2de66",
+    "SealQuadLong.lean": "b266e1b1674d449b070bbcf971c0a951c7382e0d480671587da3fe7944c297cc",
+    "SealQuadTemplates.lean": "e6d787c096eef40fd3ce36d9cf9fac3ced2547c23a13a1f0042ba150a368cda0",
+    "SealRealTerminal.lean": "ee7179764c151779cce04caed2248228d4bb6b0a0b1ba753db305cf4c48d0e2f",
+    "SealReflection.lean": "8ff5f3de07e616e88c217df681f3773bf092c76effb6997c69993c84f89dbe8d",
+    "SealReplayCompact.lean": "f454dca23e8e326b1c568f0cd516b284cdc59face5b2407273bb93f2dbde2a28",
+    "SealRoute.lean": "e3dd1d399df8153faf244cdd7265f3bae77bdd6fbd0fc1e13d2b62bb5b95175e",
+    "SealRouteData.lean": "340d0f75e7943b6ba72d9aa54570c6959062c40d6af44016c40c8efd66e56839",
+    "SealRoutedCorner.lean": "0a1694317fd3122878b2697e3867090c31b45468590cadff4251a49104e8fe5f",
+    "SealSelectedClose.lean": "d71bfc809e5f8c9a6a70f2455343437d20c48c8ec1de4251500da0b4e58116ba",
+    "SealShortRoute.lean": "d96856d55c328499bcfa43339a766fd3123d4e3d63482931f76f9f1b9e51f7b1",
+    "SealSparseObjective.lean": "1105e1815b30135b488dd5856abf0973e1b516cd483924d3e367133eed1f29bf",
+    "SealTemplateChecks.lean": "19dffa2e4436ae6527d4ff622698f1b792e464f9a713b2e4e9160435dd069ca2",
+    "SealVariation.lean": "5a73107d04cc1b9e5cfc2839f571a45c3831ed57e1ac33602d22e0dd37684dd9",
+    "TerminalLabels.lean": "3517aeee3e7954e73bb3e2ca62414418248a46f6c968b8275d8cdb4919055cfe",
+    "TerminalSound.lean": "8ca37eafda6bc941dad43853d754bffa1d15435a1967491bed0d52eb569944ee",
+    "UpperAudit.lean": "1910f8ff2d223d162d0d45867bb722db6dbf21918cc0e13e4e137f665e4c7321",
+    "UpperSealMain.lean": "d72f28a22330f93086bd2f11d671cc19d1640cdd5f9f43f17cf9dd9078d5bcd5",
+    "UpperSealShape.lean": "70fadcd42479a12bb5cd5233163f51fe6b8213f7e715cde6265ab70f09df7c39",
+    "compact-rows-000.json": "34ff8a33bd0de38fbe122d4b05d39558e548aff3edace8d0fcfee37b05a21fdc",
+    "compact-rows-001.json": "283b05aca24e71a496871ed3a6f2c7880512a9df17e456980ef008c72786e2be",
+    "compact-rows-002.json": "7c9365a950a11ad708208d943bf51cdca853e739b61a43fd0b9e1e5963d351d2",
+    "compact-rows-003.json": "99d33baf22be61a8aff24a601866735457bb1361d34089bde818c5fe1a3966cb",
+    "compact-rows-004.json": "1f9e22f0e6f7c185c3046861cc911c1b1bb7fc117f5a3e71e09556434eb885d4",
+    "compact-rows-005.json": "fb4ed7f197d1586cbfb49b78f926dc897725f88eb92679a9a85ed679dfa90802",
+    "compact-rows-006.json": "f8b29d9dd2902515d478d7ba9362cc3e22056e2c6083814dd7add92e512e4cee",
+    "compact-rows-007.json": "2e4f1a4710d5065d725436e1ebccb4b5746178dff02e3ff61f34c6e01a2df0a2",
+    "compact-rows-008.json": "6cb01713af10c7a9a67bf64e83160f43207344b0b254a3db640790b77d36f23c",
+    "compact-rows-009.json": "3151543907733bee0395a7e8b30b8a948a1a2d80f934ee4ab25696e4491726b4",
+    "compact-rows-010.json": "d74a5e7799a51fd19ef22e55d4f0c9596aa648349acbcdd85768c3f1f44d95aa",
+    "compact-rows-011.json": "a124668d111ec6ab6011d8635c18439c51c1663ae2bcc3c9ca0073c3dfbdd247",
+    "compact-rows-012.json": "ac529d96ecc91df51e895e2ce5c6ae3eda5ce0899759f0a561257d6affc994bd",
+    "compact-rows-013.json": "2ba2eaba20876c665e71929be3047bf9f75469ee82c737d6e37642cc641cca45",
+    "compact-rows-014.json": "ccca9103b431a9bf5cd731ffed3568ed213d83a4e208b693225e50467ed4b144",
+    "compact-rows-015.json": "1a2ce6b724b1c5ca42cccacf1bb6326499d5c50dfc683731c02921c436f0aea2",
+    "compact-rows-016.json": "33f1daaf47b2a4b674c1dfc360bb3f4787c46f4c9328c3bbe0793a15bb6dcd51",
+    "compact-rows-017.json": "2e2802699ae0d75527e32cfaa7eede9193043cc4f5e120f576613049c7a221a8",
+    "compact-rows-018.json": "69ad8f766261059bc91d105028e4fb0966eaeb89a63e68c941758e4a5c9d8f86",
+    "compact-rows-019.json": "5e4ceb7b429f202c2fb9bacd26fa74c7875d3629389c46d44ea34490caa71e8f",
+    "compact-rows-020.json": "81bfc62a186205b23cc490b5cd4a8a96eb8ea1f509092ce18afc036648e2d5f9",
+    "compact-rows-021.json": "6440de4fe13004c4989ff34931d66a1cb09cd090919c4cfdd57aa95e4fd6cda8",
+    "compact-rows-022.json": "a9fd62509c972cd3fc67a7ec9fd7601a5065435eaa62ce2c01e89906d83db7b0",
+    "compact-rows-023.json": "7da0a04a3657c49e04ddc3df425343ec3e24982d8d5056ea3f5da70511d7dd5d",
+    "compact-rows-024.json": "04be6cfa93c01b78b3620b468114cbd48c456ccc1d53c394db1f64cc8d846844",
+    "compact-rows-025.json": "9604734f198d582f2d998d8e33c560d17d77034919963ddbc00df57d80684436",
+    "compact-rows-026.json": "d21cc5eea6ca051290c1b2eec48d0db645296ed7d7c76f6fe77a6406a61a1f94",
+    "compact-rows-027.json": "ace77631f6ee43da9df908cd02d9c479d246d209a205a597e9b49d4c90466fb7",
+    "compact-rows-028.json": "85b84541ab2d3292dd18d0f8b94b62bd52f9e821190dc5f7e6f7273e378c00af",
+    "compact-rows-029.json": "4a8b46cb1053d47e974ba3fae118bdec1b16aa836cedf99ea18a79e2ce5ac5e6",
+    "compact-rows-030.json": "c59dbe8cb9e19c0f9075349f36716bec7d6d0ff1b19dea778447c0c09df11cbd",
+    "compact-rows-031.json": "9e23fd87f974d93439c86bed56fc44b30eca0e58b55f57c834beb5c094e61c11",
+    "compact-rows-032.json": "b063a0ac408062885b7fae960f77105187a024bce4750047c313dd5cbdb4ad41",
+    "compact-rows-033.json": "1d13efa894155a0e76dac242190dd4822e00cf272daeebad0204706327e4c852",
+    "compact-rows-034.json": "11103ef75723e13575a70ca7513ae1b18cce58a4de58a8c91abe76ba162f1a4b",
+    "compact-rows-035.json": "cdb329001d123fa2348b6dfa3bdb34951e7b56ee3dec59f82bc1a942ac9b0426",
+    "compact-rows-036.json": "0314d36537c8e2fae437549e67b96576e779e1842a55b41cda7fa0944592f809",
+    "compact-rows-037.json": "2b0807401fd4e3c3b0ccbcfe4386563dc11f64ca2c5c1bb9e7ab6428958caed7",
+    "compact-rows-038.json": "142039d451ae0bbe298ccc9defa335f77d1afd1b443d7b8bd0970179d62bad5e",
+    "compact-rows-039.json": "0e7b688d97057bfb73984d5dec501991044f5402749e18a9cffb81446f0f6d2d",
+    "compact-rows-040.json": "9247b3480520ae234a7ad94fedb03b915803a11811030a34516c5ae9bad23671",
+    "compact-rows-041.json": "9c37975597669007dd52373cd1d15920ba0b6af844280ffc31dcb1d97c637da8",
+    "compact-rows-042.json": "5d8c03387ba089f0bb5020ba072c2f65ebb6f3a21003401aed8249aa6303600c",
+    "compact-rows-043.json": "ef65aef9ed3b1f98107e395958e1de04dfc43bdc29df267b9e12a4fac6f95ee5",
+    "compact-tables-000.json": "9ecd4eb63679918ba213bb3215ccdded2dc031ec200a86be743de986439600e8",
+    "compact-tables-001.json": "9b98612ae6d4095a212f344e346585a4f8a27b23de4e9fbea3ef02021b1110ae",
+    "compact-tables-002.json": "a15ac35eb01f1f20e40679fde4d456dac1e37bc47f3c2f8fe18e93ef57eba811",
+    "compact-tables-003.json": "7150bee622f529b995b89e95850cda9efe61d195411fcaf18d286b0db939e625",
+    "compact-tables-004.json": "7712fdd8d75059a80db1a5f732dd78e979ebfe834f968a76670cf6a4d3e1d967",
+    "compact-tables-005.json": "56227d9a7bbd7e5bba3f595271b1e33f78eb4213bac4abde7b3c11bfd78bd89c",
+    "compact-tables-006.json": "79c736f0698b5501092d03efc08e902c548a2462d33dfff90e2c510fcb1cf0bf",
+    "compact-tables-007.json": "e51b603aa73a012c72c43d52ee7eba799941fe5f401fd3ec5025cbc6b7e88c1d",
+    "compact-tables-008.json": "8ae723c7d4f9a5236ade43d082c30128a52d23269cdb94404b90f58ca8c7cb2e",
+    "compact-tables-009.json": "6703536425b398a4b59783372f4efd8d2885b19e29ea562e39e13d967cb0d8a3",
+    "compact-tables-010.json": "3b1b4140b9cb35d25fcb13158356ed021dbc7f509b34fb32f5c2cd40b9c60ba5",
+    "compact-tables-011.json": "e7c172120e684bd26fad939b5835c0cde4479f3ee7bddadc692590e303a809e6",
+    "compact-tables-012.json": "c930bcbcd0268b0f82b0c0d66aa84fc96784ab40d2e9ebfcf9be067508b78a53",
+    "compact-tables-013.json": "1838c4290013715db9492eeaef30970dff8574c888ebd637806a1b5184eda505",
+    "compact-tables-014.json": "0002aa25dde30149021bd9a069fae4746f0a80e3fd09e201c9d03e2a7c2b5ed8",
+    "compact-tables-015.json": "63a8c2c056d0d40c41a7eb47934c4699e64ee02bf3c0e0cbd7b09c723c8a9c3b",
+    "compact-tables-016.json": "735c9df8ea09be7ce29e7338d068b8c966d2e4661150400ef1ad380d686d88ff",
+    "compact-tables-017.json": "e631b1e1005986b80dbc91d004cedc9c8f6aa2a6745f94741fcf77ce6bdb9ff8",
+    "compact-tables-018.json": "cd3aef0bbe76d92ce4420a3cf0466f170413a24d83379404c96f1fdc099f9b0e",
+    "compact-tables-019.json": "714900c7f7c78be57929a832a3d453d08711dc50a609e6730fd201120215ac96",
+    "compact-tables-020.json": "0dd2295dca8df8d0f8d3017cd8d9914b8418464ee913fc7bd0525424084b819f",
+    "compact-tables-021.json": "4012e5c94d7b7df458104a6d5cb1d8cc3f16826b96623b4eb188c26dd82fca5b",
+    "compact-terminals-000.json": "06e9f41379b0e9b0fdce2f7be37e70fedc362e0e4935e4400ead6a93cca176c7",
+    "compact-terminals-001.json": "f6bffc147fe50ada73071a0cf3982650bc972b06cb4edc49f52c2d573c7c8c19",
+    "compact-terminals-002.json": "3f408b7ac1a4d74b7e1ab3d11e064e5ed7c2d7bda66567b797d0ed979ee27032",
+    "compact-terminals-003.json": "e1742796e27ce160a0a16be7b8e97dbaf6584f1a8b31c14515dc77762c12b6fc",
+    "compact-terminals-004.json": "7aee8dfdbef2bbb3b335ff7eb93cfe4a75df8524bb2644597fd85741a7443f1a",
+    "compact-terminals-005.json": "1623b70b0c629cfeeadd89e0754859f8d2c06d2453be606927d9bf0090dded35",
+    "compact-terminals-006.json": "cacdd35ee6cd063b87247df680526ec6eb29a440793f73cf52d460a5bb727f59",
+    "compact-terminals-007.json": "ede6c19afdfe74dbcffb9b550912011dd8eee31b7c7b4119ad5e8d226385113c",
+    "compact-terminals-008.json": "ad387f8f00e571b872b420c990e68b48521a6721aec52942ccb1288eae84d53b",
+    "compact-terminals-009.json": "1c9bf4cbdeb5637938586911cf5e7cd17d734c8f84997030b14a9970018bf12a",
+    "compact-terminals-010.json": "2757dd52d7ce56c7098a214f474e52a8bf9116b8f5087c65a900175857a6d2f9",
+    "compact-terminals-011.json": "316b159302b75f9c57614acaf0e97f0c2be47a2059cdd3356e34c29e0a87dff9",
+    "compact-terminals-012.json": "4a762986ddcd7d6b45288f1c0636ba1799938ec0c8d5d2e9f569d41c7a02b796",
+    "compact-terminals-013.json": "73034e57435bb093987780acea6387c06b38a14e2ddcd4c8df74e426168087d6",
+    "compact-terminals-014.json": "813cee7ee275e2a900e2788100d2363d771d1c81183141ae41b3bf61fd390430",
+    "compact-terminals-015.json": "b099a58f433f01454e1c2e1032d4aa107bbb6bcb56f782f9caaa3d750dc60442",
+    "compact-terminals-016.json": "d753925d21298c8bb573b07b8400068cf0af20df51247ebd44931894dcea621b",
+    "compact-terminals-017.json": "1b84bd8fce44f079fd6d5c46387df07c0baf20dd86e2bf5eac07ce1902273c89",
+    "compact-terminals-018.json": "aafd0932a47de03f6c996bd4958af1b5e6a887cc1a2257f2e5ecc2a2384961dd",
+    "compact-terminals-019.json": "9c145b2c432c5e2803b290db36b7016ed4435603e59ae3a5256a53ec36c1fd85",
+    "compact-terminals-020.json": "87bde3f83051df4e83ec09e6d07c5d031d6cd5d36948d40c96dcd4a69e842b3e",
+    "compact-terminals-021.json": "a35e436ab10c3469d6b6ddd6c5f6fb5ff6550b6de389765fd7badc65aba8c23f",
+    "compact-terminals-022.json": "4244f70f2577ce217c452c61d5cf1a1d8254648a0ce5f64f0d27cc37418550ee",
+    "compact-terminals-023.json": "4f992ad6b6c92c7d205268f68041cdcebe7c8f9685095306faa2d51faa4209e3",
+    "compact-terminals-024.json": "790ad349664fb739b2b2763a03f268d20d469a1ecb5e03de68090d29e2977d3a",
+    "compact-terminals-025.json": "131556cccce13e04466d4c664ff5124a5807265b6426977a4d875d75d55c33ae",
+    "compact-terminals-026.json": "06729aa35c0ac8a8cc9cad7469bb6ed9356ed779f6c77037147d0c2f86c229f8",
+    "compact-terminals-027.json": "6f073bd0e29db1d11f0d8d5e1b9430af651eaa98171ebf85e8c122f89ddb4102",
+    "compact-terminals-028.json": "dc7c006df7f0862e97f3f5c21434ce5cac1f139aee0619857694879e42b69395",
+    "compact-terminals-029.json": "786870bc2fffdb8c1a94cf2586a6d6fd24422c83df51fcf29c3cc967a8a4097f",
+    "compact-terminals-030.json": "4b5e672d3978e8351965f928bdb984ef360d936c83c6aa2ea2d4b54e488efb91",
+    "compact-terminals-031.json": "557b8ebb469136fd4775fe29e16977d14d52c233195c5bd7ec4f5cc04ddd21cd",
+    "compact-terminals-032.json": "d98b8beaf86a67b3b6017c194bd87ad046dc8820fd6ea6c434d49c0bc80e35af",
+    "compact-terminals-033.json": "4e21451825c42255a68cf37737d6e358dabdd9646f8fc0c589814a7ce43ea0f2",
+    "compact-terminals-034.json": "3c6dbb659f35732ae05e853a3d825ccec5183fa8183c10a83d3ace76a26c262b",
+    "compact-terminals-035.json": "a42b10d5ca6de16eb03a82fd41a01c8b9d7c30ad70033a4214c9c032b19aa1b6",
+    "compact-terminals-036.json": "6fe267a3a40d03eb8d092724923cfd1873fd50ff45eb1a73a190c6335a6df479",
+    "compact-terminals-037.json": "e5f52e100aeab207e3e875f86fb5c28a98032198b58de2b805ffca5ebe1a7f20",
+    "compact-terminals-038.json": "f2894cb068b551cd29d0a426b9dffc0976542a4bbc7b3c86a9b9d986761ca4ed",
+    "compact-terminals-039.json": "94d7fab780e8182a92d22ea3c517ad869465490695528e3fac6cf46cbdb72668",
+    "compact-terminals-040.json": "c48836f7edae13b08f3b8255c5f8b424063fab642fc32131806684a3bacc192e",
+    "compact-terminals-041.json": "190b8cd3c0195b3f4f04b53b84157c4838de0c695f71e2a03266c75fbdf00a9e",
+    "compact-terminals-042.json": "2e39626b6ca72fe6eee6e23899f9137785c8e0cf753c0baf7527ed8b2fee3ac4",
+    "compact-terminals-043.json": "efa34eec96b7d26d9676ea653c65109c8d1bec1f54daef9aeac73ead73930ab2",
+    "compact-terminals-044.json": "5b155d520b582e9840a2b20eb5d6673ca2ffa39b98ef9abf45d9b5306b609ae0",
+    "compact-terminals-045.json": "99ae4111ef03cd9289ca49b7fe4626fe46d3bfb4c80a1ea80fad6fa0b70ed354",
+    "compact-terminals-046.json": "86e66e9ea04c431531dcee900984278e321bbc0e964b546438a32de7268c3ac3",
+    "compact-terminals-047.json": "eb08255b006046be7f665902f0398554386fb97223265a5ee3c91ad955de05b6",
+    "compact-terminals-048.json": "ce3d0d1e1efa9d0c0e5f557af6484e3fa54f6ca121654c020af573fc7ee2fc7c",
+    "compact-terminals-049.json": "19551c127a068462aba8eca1aefb75a2b3d6695182b1aef69255e4899d463146",
+    "compact-terminals-050.json": "c6e5e653e6ce269c53efd0fba3d8d502da4db92db92912e6d158498226c23b51",
+    "compact-terminals-051.json": "2d25e37422a13beb51351db7db6f2aff6dfb4044ff7ca37ca0fa7e2a58da200d",
+    "compact-terminals-052.json": "1b4746780de7e92bbbd453667ecd6c32eba8f7b0aeaa62821c121cbf12f38199",
+    "compact-terminals-053.json": "1f709d5a9b6941c0fb324ddd1a1f27a94e3ca19c4c5db044a64e5333f4c7111e",
+    "compact-terminals-054.json": "76f1f421c883cc52a4c3ef0a46abe803fde9fb245909dcfca4680f0503479a6a",
+    "compact-terminals-055.json": "9c8a842261812f7d7de159f30138509ab6c6e3517e78b3ae1da9af210bcb5af6",
+    "compact-terminals-056.json": "85c897abf4b85e404e2bf7d736648a00c563e36e236b47e676fa6eca017cedab",
+    "compact-terminals-057.json": "19e416516a4f66c560166735f400ed156df0f1662c69946905be38fa13a4d3f4",
+    "compact-terminals-058.json": "0398e392539f779e1086653ae2aefcf6773e93de344ce79a64ed952f3f53b143",
+    "compact-terminals-059.json": "97caa6097d08aee706e6acf6ebaa24d05348cc817e8c4f8c8bd5a3a089a77c3b",
+    "compact-terminals-060.json": "4b2e07bd63ffc2df056a6aebe26e056bc08002c93b0792052b8b877cab706f0f",
+    "compact-terminals-061.json": "48012c94dc6d0c1ac1ffdad08b4053953f0e9f92ac41c06a7ebc24b8800e250d",
+    "compact-terminals-062.json": "f83b06ab7ea72f28aa5a35e0d450065770600e7b3842c32868b2471018b29fe2",
+    "compact-terminals-063.json": "6f0401f50709c63a9fd89421938081ebce72c0cb72da051c74426f06d0ceaa34",
+    "compact-terminals-064.json": "41d8dde93dcfc61b560ec0417258a5565067617aba2205c34d7475cd16045e8a",
+    "compact-terminals-065.json": "5bc5db51b133c2d3a1e26db003e75e5b539497ca869438e8de638df8c4faba25",
+    "compact-terminals-066.json": "7403a30056532e4fdf891d0ceb80f0e20a519db56c3766482e535062bb6bbc58",
+    "compact-terminals-067.json": "0a10b52d1413cc35149af2d5f963d8d1c57c5b0c055825d500b3c09dce8638b0",
+    "compact-terminals-068.json": "ff6ba02a4d021b4949a331be42c4e81ea2ff90d3a6b04ba6702ab59cafc35eab",
+    "compact-terminals-069.json": "c1f3141d4613a10b99a589b9e1a98973cc5a8f4a3d2ee3e3950907a41dfb2e72",
+    "compact-terminals-070.json": "39e5d23005edf6296265858aa5cea2c095e3b1d3369cf4dce0d01ac5d0c2ec82",
+    "compact-terminals-071.json": "c41f885033afd5cb43276322d5f1a97b215b21431a69393d9b0b6e9842ec287f",
+    "compact-terminals-072.json": "8d16b17798c950815df6c4751d680435e6e00cead4300f4ff1538fee020c61f0",
+    "compact-terminals-073.json": "393b86a3eb334d459249ce4b787e9511bb8d4492a2fbca01066bc754be223df4",
+    "compact-terminals-074.json": "d6c7ccb93fbb561233e64ab218a150373fc522f5259c2366fb3be66eb1fd7eb0",
+    "compact-terminals-075.json": "312055766294f74b26c3826137d453ec2e7bd098a7fc1da092acafcd14ddf2b9",
+    "compact-terminals-076.json": "08258120f2ae2261943fcadf89f3794d658098b7e91c0b1f901fc99004e5f0ea",
+    "compact-terminals-077.json": "8ed941f56babe01251bf101a55380158c08b2dad696944a98b969ff40f6b44bf",
+    "compact-terminals-078.json": "8f3a2d751b3189e0a08829a08cb7cc46554b191a369b9c60e250b74a96aa1f57",
+    "compact-terminals-079.json": "cebeb4daa583d821367493a9fde8e338a67e87174073d3e4a030be3ab8778809",
+    "compact-terminals-080.json": "c174649a27dbc7e6e50521c033d8542b1466d6cc10d02fb395204017e2e1854c",
+    "compact-terminals-081.json": "70298dd4a7b09db69e6e6748e427dd59e508287f8da8ca1d0ff6fc6d9b09fdfe",
+    "compact-terminals-082.json": "55817b3b77924981453a36b590116a6ebb55a4a75214eb53914795a31e32105b",
+    "compact-terminals-083.json": "d672a954bb21c171521e14f034f23e48128dcc360acbe7c94cfe122fdb0a3921",
+    "compact-terminals-084.json": "c93060b5a95f84e716511af7b3ffbfcfebd5c988236b8ed72edd5f4c79573d14",
+    "compact-terminals-085.json": "41b72b345473a76a7305697f1b3f4b3aa28441d1b17382c704931f69c33062b4",
+    "compact-terminals-086.json": "32517e19c9230f19e20bf5fc610c4f0ba9fbb6e4cf695a74b27acc09a154e1af",
+    "compact-terminals-087.json": "a752ed67cbb8309c98245eb93826acfb71690ce84f5117e32db663db23a6d688",
+    "compact-terminals-088.json": "9aa1546e1d6fcbe44871d48b280437aa800ec2ebdf2b79b8fc913394a084b3e8",
+    "compact-terminals-089.json": "bf4e1ca6f9a55fba1392bb337d06a40bcf7d3576e46e7e2447b75b894c0b1fc7",
+    "compact-terminals-090.json": "4502036d38c9d5aed1f44b36a7287fae7c313da1342969cfee703676d244207b",
+    "compact-terminals-091.json": "3275ed459cea63324486fbb05d9aca21052d4ce0391c457bb59bb483940ab692",
+    "compact-terminals-092.json": "f38b0b3e955cf539d4356921a8c5f295625afe8bf263f10333260b33127fcc65",
+    "compact-terminals-093.json": "5baf3de0999b94e091166a27edcc974cd33db1b604c55d89c62cde05cb6a213b",
+    "replay.py": "00d11147ace70fe4cd890f5aaaab8214beda24ef948b84e0c253c9c2ffac1ac6",
+    "route-payload/config.json": "eca6ada1f09ef379ab5d71e03cfd0d1b902a69e212701334b6d35cb8c5c09b79",
+    "route-payload/labels-left.json": "744b8ef008253fb7f3890a5f218540ab79fd3969dc2fe8e068ab6abdd01e9717",
+    "route-payload/labels-right.json": "9e363c8be3e4ddaad6c06bfc83baaf6273c47bf49961c6c8e3c51323896fa7aa",
+    "route-payload/records.json": "8fd2792d5a84d31363924504cdf516d8011c051adcafd8fe6c62b2f307553a07",
+    "route-payload/tree.json": "c477993ffdaf9336139b122f987efa0a57eec0def71741e4536152ad0625061a",
+    "seal-pointers.json": "e332c4122ab4d3f9a71df273ba85c3158ece7a7256dd1d61e9ac14a36d03dd9d",
+    "seal-poses.json": "08807b188e98c770427f56e52f277008b2584f317d2e96d93f16b671cb4ac691",
+    "upstream/CITATION.cff": "78d96646a050bdd70d732f920b534fe2ecf4de09148a85ad07456508b2c387a3",
+    "upstream/LICENSE": "e74b5d16da388425ae5bd2bb9fa384749198717dd77b7c24bb394b49c959016c",
+    "upstream/lake-manifest.json": "a2323ba6f033407c12387daf05949ba0b9aabd203c9cb864df61a9e635fc111c",
+    "upstream/lean-toolchain": "3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71"
+  },
+  "lean": "4.33.1",
+  "lean_commit": "819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "modules": {
+    "CandidateArc": {
+      "deps": [
+        "CandidateContact"
+      ],
+      "file": "CandidateArc.lean"
+    },
+    "CandidateContact": {
+      "deps": [
+        "MoserWorm.UpperBound.NormalForm"
+      ],
+      "file": "CandidateContact.lean"
+    },
+    "CandidateLocalWorld": {
+      "deps": [
+        "CandidateWorld"
+      ],
+      "file": "CandidateLocalWorld.lean"
+    },
+    "CandidateShape": {
+      "deps": [
+        "CandidateContact",
+        "MoserWorm.UpperBound.Shape"
+      ],
+      "file": "CandidateShape.lean"
+    },
+    "CandidateTerminalClassification": {
+      "deps": [
+        "MoserWorm.UpperBound.ContactOrder",
+        "TerminalLabels"
+      ],
+      "file": "CandidateTerminalClassification.lean"
+    },
+    "CandidateWorld": {
+      "deps": [
+        "CandidateShape",
+        "MoserWorm.UpperBound.ContactOrder"
+      ],
+      "file": "CandidateWorld.lean"
+    },
+    "Checker": {
+      "deps": [],
+      "file": "Checker.lean"
+    },
+    "MoserWorm.Common.Area": {
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ],
+      "file": "MoserWorm/Common/Area.lean"
+    },
+    "MoserWorm.Common.Defs": {
+      "deps": [],
+      "file": "MoserWorm/Common/Defs.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Checker": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/Checker.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Coverage": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Families",
+        "MoserWorm.UpperBound.Certificate.Partition"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/Coverage.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Extraction": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Coverage"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/Extraction.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Families": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Rows"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/Families.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Partition": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Checker"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/Partition.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.RealSound": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Extraction",
+        "MoserWorm.UpperBound.Length",
+        "MoserWorm.UpperBound.Shape"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/RealSound.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Rows": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Checker"
+      ],
+      "file": "MoserWorm/UpperBound/Certificate/Rows.lean"
+    },
+    "MoserWorm.UpperBound.Certificate.Spec": {
+      "deps": [],
+      "file": "MoserWorm/UpperBound/Certificate/Spec.lean"
+    },
+    "MoserWorm.UpperBound.ContactOrder": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.RealSound",
+        "MoserWorm.UpperBound.NormalForm"
+      ],
+      "file": "MoserWorm/UpperBound/ContactOrder.lean"
+    },
+    "MoserWorm.UpperBound.Escape": {
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ],
+      "file": "MoserWorm/UpperBound/Escape.lean"
+    },
+    "MoserWorm.UpperBound.FiniteWitness": {
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ],
+      "file": "MoserWorm/UpperBound/FiniteWitness.lean"
+    },
+    "MoserWorm.UpperBound.Length": {
+      "deps": [
+        "MoserWorm.Common.Defs"
+      ],
+      "file": "MoserWorm/UpperBound/Length.lean"
+    },
+    "MoserWorm.UpperBound.NormalForm": {
+      "deps": [
+        "MoserWorm.UpperBound.PathOrder"
+      ],
+      "file": "MoserWorm/UpperBound/NormalForm.lean"
+    },
+    "MoserWorm.UpperBound.PathOrder": {
+      "deps": [
+        "MoserWorm.Common.Area",
+        "MoserWorm.UpperBound.FiniteWitness"
+      ],
+      "file": "MoserWorm/UpperBound/PathOrder.lean"
+    },
+    "MoserWorm.UpperBound.Shape": {
+      "deps": [
+        "MoserWorm.Common.Area",
+        "MoserWorm.UpperBound.Certificate.Spec",
+        "MoserWorm.UpperBound.Escape"
+      ],
+      "file": "MoserWorm/UpperBound/Shape.lean"
+    },
+    "PrefixSound": {
+      "deps": [
+        "Checker"
+      ],
+      "file": "PrefixSound.lean"
+    },
+    "Routing": {
+      "deps": [],
+      "file": "Routing.lean"
+    },
+    "SealActualPrimitive": {
+      "deps": [
+        "SealCombineAlgebra",
+        "SealEscapeRows"
+      ],
+      "file": "SealActualPrimitive.lean"
+    },
+    "SealAllRecords": {
+      "deps": [
+        "SealRouteData"
+      ],
+      "file": "SealAllRecords.lean"
+    },
+    "SealAllTree": {
+      "deps": [
+        "SealRouteData"
+      ],
+      "file": "SealAllTree.lean"
+    },
+    "SealApproximate": {
+      "deps": [
+        "SealCorner"
+      ],
+      "file": "SealApproximate.lean"
+    },
+    "SealChordSampling": {
+      "deps": [
+        "CandidateArc"
+      ],
+      "file": "SealChordSampling.lean"
+    },
+    "SealCombineAlgebra": {
+      "deps": [
+        "SealPrimitiveChecks",
+        "TerminalSound"
+      ],
+      "file": "SealCombineAlgebra.lean"
+    },
+    "SealCombineSound": {
+      "deps": [
+        "SealCombineAlgebra",
+        "SealImpossible"
+      ],
+      "file": "SealCombineSound.lean"
+    },
+    "SealCompactDecoding": {
+      "deps": [
+        "SealPrimitiveChecks"
+      ],
+      "file": "SealCompactDecoding.lean"
+    },
+    "SealCorner": {
+      "deps": [
+        "CandidateArc",
+        "CandidateWorld"
+      ],
+      "file": "SealCorner.lean"
+    },
+    "SealCornerAttach": {
+      "deps": [
+        "SealCombineAlgebra",
+        "SealPrimitiveSemantics",
+        "SealRoutedCorner"
+      ],
+      "file": "SealCornerAttach.lean"
+    },
+    "SealCoverage": {
+      "deps": [
+        "SealCoverageCore",
+        "SealSelectedClose"
+      ],
+      "file": "SealCoverage.lean"
+    },
+    "SealCoverageCore": {
+      "deps": [
+        "SealCorner",
+        "SealQuadLong"
+      ],
+      "file": "SealCoverageCore.lean"
+    },
+    "SealDataBase": {
+      "deps": [],
+      "file": "SealDataBase.lean"
+    },
+    "SealEscapeRows": {
+      "deps": [
+        "SealSparseObjective"
+      ],
+      "file": "SealEscapeRows.lean"
+    },
+    "SealEstimate": {
+      "deps": [
+        "CandidateLocalWorld",
+        "CandidateTerminalClassification",
+        "SealApproximate",
+        "SealLeafChecks",
+        "TerminalSound"
+      ],
+      "file": "SealEstimate.lean"
+    },
+    "SealImpossible": {
+      "deps": [
+        "SealEstimate",
+        "TerminalLabels"
+      ],
+      "file": "SealImpossible.lean"
+    },
+    "SealJoinSpec": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Spec",
+        "SealPrimitiveChecks",
+        "SealRoute"
+      ],
+      "file": "SealJoinSpec.lean"
+    },
+    "SealJoinedData": {
+      "deps": [
+        "SealAllRecords",
+        "SealJoinSpec",
+        "SealLocalTable",
+        "SealPackedLeaves"
+      ],
+      "file": "SealJoinedData.lean"
+    },
+    "SealLabelData": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ],
+      "file": "SealLabelData.lean"
+    },
+    "SealLeafChecks": {
+      "deps": [
+        "Checker",
+        "SealDataBase"
+      ],
+      "file": "SealLeafChecks.lean"
+    },
+    "SealLocalTable": {
+      "deps": [
+        "CandidateLocalWorld",
+        "SealRouteData"
+      ],
+      "file": "SealLocalTable.lean"
+    },
+    "SealLongChord": {
+      "deps": [
+        "SealReflection",
+        "SealVariation"
+      ],
+      "file": "SealLongChord.lean"
+    },
+    "SealNodeCorner": {
+      "deps": [
+        "SealCorner",
+        "SealPrimitiveChecks",
+        "SealQuadTemplates"
+      ],
+      "file": "SealNodeCorner.lean"
+    },
+    "SealPackedLeaves": {
+      "deps": [
+        "SealPrimitives"
+      ],
+      "file": "SealPackedLeaves.lean"
+    },
+    "SealPoseData": {
+      "deps": [
+        "MoserWorm.UpperBound.Certificate.Spec"
+      ],
+      "file": "SealPoseData.lean"
+    },
+    "SealPrimitiveChecks": {
+      "deps": [
+        "SealLeafChecks",
+        "SealTemplateChecks"
+      ],
+      "file": "SealPrimitiveChecks.lean"
+    },
+    "SealPrimitiveSemantics": {
+      "deps": [
+        "SealEstimate",
+        "SealPrimitiveChecks"
+      ],
+      "file": "SealPrimitiveSemantics.lean"
+    },
+    "SealPrimitives": {
+      "deps": [
+        "SealReplayCompact"
+      ],
+      "file": "SealPrimitives.lean"
+    },
+    "SealQuadLong": {
+      "deps": [
+        "SealLongChord",
+        "UpperSealShape"
+      ],
+      "file": "SealQuadLong.lean"
+    },
+    "SealQuadTemplates": {
+      "deps": [
+        "UpperSealShape"
+      ],
+      "file": "SealQuadTemplates.lean"
+    },
+    "SealRealTerminal": {
+      "deps": [
+        "SealActualPrimitive",
+        "SealCombineSound"
+      ],
+      "file": "SealRealTerminal.lean"
+    },
+    "SealReflection": {
+      "deps": [
+        "CandidateArc"
+      ],
+      "file": "SealReflection.lean"
+    },
+    "SealReplayCompact": {
+      "deps": [
+        "SealCompactDecoding"
+      ],
+      "file": "SealReplayCompact.lean"
+    },
+    "SealRoute": {
+      "deps": [
+        "Routing"
+      ],
+      "file": "SealRoute.lean"
+    },
+    "SealRouteData": {
+      "deps": [
+        "SealLabelData",
+        "SealPoseData",
+        "SealRoute"
+      ],
+      "file": "SealRouteData.lean"
+    },
+    "SealRoutedCorner": {
+      "deps": [
+        "SealNodeCorner",
+        "SealPoseData"
+      ],
+      "file": "SealRoutedCorner.lean"
+    },
+    "SealSelectedClose": {
+      "deps": [
+        "SealCornerAttach",
+        "SealJoinedData",
+        "SealRealTerminal",
+        "SealShortRoute"
+      ],
+      "file": "SealSelectedClose.lean"
+    },
+    "SealShortRoute": {
+      "deps": [
+        "SealAllRecords",
+        "SealAllTree",
+        "SealCorner",
+        "SealLocalTable"
+      ],
+      "file": "SealShortRoute.lean"
+    },
+    "SealSparseObjective": {
+      "deps": [
+        "SealPrimitiveSemantics"
+      ],
+      "file": "SealSparseObjective.lean"
+    },
+    "SealTemplateChecks": {
+      "deps": [
+        "SealDataBase"
+      ],
+      "file": "SealTemplateChecks.lean"
+    },
+    "SealVariation": {
+      "deps": [
+        "SealChordSampling"
+      ],
+      "file": "SealVariation.lean"
+    },
+    "TerminalLabels": {
+      "deps": [
+        "TerminalSound"
+      ],
+      "file": "TerminalLabels.lean"
+    },
+    "TerminalSound": {
+      "deps": [
+        "PrefixSound"
+      ],
+      "file": "TerminalSound.lean"
+    },
+    "UpperAudit": {
+      "deps": [
+        "UpperSealMain"
+      ],
+      "file": "UpperAudit.lean"
+    },
+    "UpperSealMain": {
+      "deps": [
+        "SealCoverage"
+      ],
+      "file": "UpperSealMain.lean"
+    },
+    "UpperSealShape": {
+      "deps": [
+        "MoserWorm.Common.Area",
+        "MoserWorm.UpperBound.Shape",
+        "SealDataBase"
+      ],
+      "file": "UpperSealShape.lean"
+    }
+  },
+  "schema": 2,
+  "targets": [
+    "UpperSealMain",
+    "UpperAudit"
+  ]
+}

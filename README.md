@@ -1,3 +1,20 @@
+# Rational quadrilateral universal cover
+
+The rational quadrilateral `UpperSeal.P4` covers every planar path of total variation at most one, allowing rotations and reflections. Its exact area is approximately `0.24549999979779603214`, giving the strict bound `optimalArea < 245499999797797 / 10^15`. The result is independent of the five-worm hypothesis H.
+
+The [main theorem and upper bounds](lean-quad/UpperSealMain.lean), [axiom audit](lean-quad/UpperAudit.lean), and [exact geometry](paper/exact-quad-24550.json) bind the proof and numerical data. The shorter bound is stated by `UpperSeal.moser_optimalArea_lt_tight`; `UpperSeal.moser_optimalArea_lt` gives the simpler bound below `0.2455`.
+
+With Lean 4.33.1 and the pinned Mathlib cache installed, run:
+
+```sh
+python3 -B lean-quad/replay.py --check-inputs
+python3 -B lean-quad/replay.py --lean "$(command -v lean)" --mathlib /path/to/mathlib4 --work-parent /path/to/build --jobs 2
+```
+
+The replay rebuilds project modules from a fresh directory and calls `leanchecker` on each. Its audit reports the standard Lean axioms and `native_decide` axioms; the finite checks behind the latter rely on Lean native evaluation. The [Ubuntu 24.04 workflow](.github/workflows/verify-quad.yml) gives a second reproducibility route.
+
+---
+
 # Lean-verified upper bounds for Moser's worm problem
 
 A compact convex rational hexagon covers every planar curve of variation at
